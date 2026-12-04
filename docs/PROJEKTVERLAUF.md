@@ -16,6 +16,7 @@ Aktueller Aufbau von Hosting und Domain: [RECHT-UND-HOSTING.md](RECHT-UND-HOSTIN
 | 17.11.2026 | Sofia Pro über Adobe Fonts (Kit `ycu3fcu`) statt selbst gehosteter WOFF2 | Commit `c0d6455`, Chat „Sophia Pro font licensing“ |
 | 25.11.2026 | Nameserver der Domain von IONOS zu Cloudflare umgezogen, Zone gehärtet, `pdf.seelig-designs.eu` für Seelig PDF (Cloudflare Pages) | Antigravity-Sitzung, Gedächtnis |
 | 03.12.2026 | `*.home.seelig-designs.eu` für das Home-Agent-Hub (Caddy, Wildcard-TLS per Cloudflare DNS-01) | `agent-kit/docs` |
+| 04.12.2026 | Schrift auf Lexend umgestellt (lokal, SIL OFL 1.1); Adobe-Fonts-Kit `ycu3fcu` entfällt, Datenschutz entsprechend angepasst | Commits `061950f`, `b771d87` |
 
 ## Entscheidungen
 
@@ -36,6 +37,12 @@ Aktueller Aufbau von Hosting und Domain: [RECHT-UND-HOSTING.md](RECHT-UND-HOSTIN
 - **Kontext:** Anfrage von Font Radar im Auftrag von Mostardesign; die Lizenz deckt das Selbst-Hosten nicht ab.
 - **Entscheidung:** WOFF2-Dateien entfernt, Einbindung über `https://use.typekit.net/ycu3fcu.css`. Keine Schriftdateien mehr ins Repo.
 - **Folgen:** IP-Übertragung an Adobe, in der Datenschutzerklärung genannt.
+- **Abgelöst am 04.12.2026** durch lokal ausgeliefertes Lexend, siehe unten.
+
+### Schrift Lexend statt Sofia Pro (04.12.2026)
+- **Kontext:** Sofia Pro ist eine kommerzielle Lizenzschrift (Adobe Fonts) und war ohnehin nur als Übergangslösung eingebunden. Die Marke Seelig Designs stellt seither auf Lexend um – einheitlich in Zentrale, AgentMemory-Theme, Finanz-Dashboard, Seelig-TV-OS und Seelig-PDF.
+- **Entscheidung:** `css/lexend.css` bindet die variable Lexend (100–900) lokal aus `css/lexend-var.woff2` ein, Lizenz `css/OFL-Lexend.txt`. Kein Typekit, keine Google Fonts, keine externen Schrift-Requests mehr.
+- **Folgen:** Die Einbindung über `use.typekit.net/ycu3fcu.css` (17.11.) ist damit ersetzt und darf nicht zurückkommen. Lexend hat keinen kursiven Schnitt; Kursivschrift wird synthetisch erzeugt und ist zu vermeiden. Datenschutzerklärung und `docs/RECHT-UND-HOSTING.md` sind angepasst.
 
 ### Nameserver bei Cloudflare (25.11.2026)
 - **Kontext:** Am 14.11. galt noch „Nameserver bei IONOS lassen“, damit die Mail sicher weiterläuft. Später kamen Dienste dazu, die Cloudflare brauchen (Seelig PDF auf Cloudflare Pages, Wildcard-Zertifikate per DNS-01 für das Home-Agent-Hub).
