@@ -92,6 +92,9 @@ Die Detailseite und die Karte entstehen automatisch. Das Badge ist Pflicht: **ve
 - `npm run gallery` erzeugt `src/data/gallery.json` mit Maßen und Alt-Texten.
 - Kategorien und Reihenfolge stehen in `scripts/build-gallery.mjs`.
 - Der Build ruft das Skript automatisch auf.
+- **Fotoleiste auf der Startseite** (`src/pages/index.astro`, `pinned` und `PER_CATEGORY`): drei feste Favoriten vorn, danach automatisch je zwei Hochformate pro Kategorie aus `gallery.json`, doppelte Motive übersprungen. Verhalten (Buttons, Ziehen, Screenreader-Status): `src/scripts/photo-strip.ts`.
+- Alle Bilder liegen in `public/img/` und werden mit der Seite von Cloudflare ausgeliefert, kein externer Bilddienst. `/img/*` wird ein Jahr gecacht (`public/_headers`): ein Bild **nie unter gleichem Namen ersetzen**, sondern neu benennen.
+- Das Portrait (`src/assets/profil.jpg`) optimiert Astro beim Build zu WebP in drei Größen (`/_astro/…`).
 
 ### Logbuch
 

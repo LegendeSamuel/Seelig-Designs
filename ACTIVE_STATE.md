@@ -1,0 +1,21 @@
+# ACTIVE_STATE – Seelig-Designs
+
+- **Last Updated:** 04.12.2026
+- **Active Agent:** OpenCode
+- **Current Goal:** Redesign ist live auf `seelig-designs.eu` (Cloudflare Workers). Pflege und kleine Verbesserungen.
+
+## Stand
+- `main` = Live-Stand; Push auf `main` baut und deployt automatisch (Workers Builds, ca. 75 s).
+- Fünf Fallakten, Lab, Fotografie, Lichtpunkt, Fotoleiste (13 Bilder), Schrift Lexend lokal.
+- Neues Projekt aufnehmen: `docs/NEUES-PROJEKT.md`.
+
+## Nächste Schritte
+1. DKIM für IONOS-Mail in Cloudflare nachtragen (`s1-ionos._domainkey`, `s2-ionos._domainkey`, CNAME, ohne Proxy).
+2. Aethel: Sprite-Zahl prüfen (127 laut ACTIVE_STATE, 125 laut Projektverlauf v1.11).
+3. Optional: Lighthouse mobil, Bilder der Fotoleiste in kleineren Größen ausliefern.
+
+## Dead Ends / Fallen
+- Custom Domain scheitert, solange eigene A/AAAA/CNAME existieren (Code 100117).
+- Kein Typekit/Sofia Pro, keine Kursive (Lexend hat keine).
+- Bilder unter `/img/` nie unter gleichem Namen ersetzen (1 Jahr Cache).
+- Vor Merge nach `main`: `git pull` und fremde Commits ansehen.

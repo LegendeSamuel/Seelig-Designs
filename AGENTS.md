@@ -19,6 +19,7 @@ Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/READ
 - Forks und Nachbauten nur als Lernprojekt, nie als eigene Arbeit.
 - Galerie: `npm run gallery`; Aktivität: `npm run activity`. Der Build ruft beides auf.
 - Der CV liegt in `public/cv/Samuel-Seelig-Lebenslauf.pdf`.
+- Bilder: `public/img/` (Galerie in `gallery/<Kategorie>/`, Favoriten in `featured/`), ausgeliefert vom selben Worker, kein externer Bilddienst. `/img/*` ist ein Jahr `immutable` gecacht: ersetzte Bilder immer neu benennen. Fotoleiste der Startseite: `pinned` und `PER_CATEGORY` in `src/pages/index.astro`.
 
 ## Betrieb und Doku
 - Astro 7, statischer Build nach `dist/`. `npm run build`, `npm run preview`.

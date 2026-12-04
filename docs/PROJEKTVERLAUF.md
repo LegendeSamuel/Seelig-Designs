@@ -25,10 +25,12 @@ Aktueller Aufbau von Hosting und Domain: [RECHT-UND-HOSTING.md](RECHT-UND-HOSTIN
 - **Kontext:** Das IONOS-Paket „Mail Basic 1“ enthält Domain und Postfach, aber keinen Webspace. Ziel war, nichts dazuzukaufen.
 - **Entscheidung:** Die Seite bleibt auf GitHub Pages (kostenlos, die Seite war schon dort). Die Domain zeigt per DNS dorthin.
 - **Folgen:** Keine Hosting-Kosten. HTTPS-Zertifikat kommt kostenlos von GitHub (Let's Encrypt) und verlängert sich selbst; das kostenpflichtige SSL-Zertifikat von IONOS ist nicht nötig. Weil die Seite statisch ist, geht kein PHP, keine Datenbank, kein WordPress. Formulare laufen deshalb über Formspree.
+- **Abgelöst am 04.12.2026** durch Cloudflare Workers, siehe unten.
 
 ### Domain ohne `www` als Hauptadresse (14.11.2026)
 - **Entscheidung:** `seelig-designs.eu` ist die Hauptadresse, `www` zeigt per CNAME auf `legendesamuel.github.io`. GitHub leitet `www` und die alte `github.io`-Adresse per 301 auf die Hauptadresse um.
 - **Folgen:** Die Datei `CNAME` im Repo (Inhalt `seelig-designs.eu`) darf nicht gelöscht werden.
+- **Seit 04.12.2026:** Die Hauptadresse bleibt ohne `www`. Die Umleitung macht jetzt `src/worker.ts` (301); die `CNAME`-Datei ist nur noch Archiv (`legacy/CNAME`).
 
 ### E-Mail bleibt bei IONOS (14.11.2026, gilt weiter)
 - **Entscheidung:** Nur die Einträge für die Website ändern, MX/SPF/DKIM/DMARC von IONOS nicht anfassen.
@@ -48,20 +50,28 @@ Aktueller Aufbau von Hosting und Domain: [RECHT-UND-HOSTING.md](RECHT-UND-HOSTIN
 ### Nameserver bei Cloudflare (25.11.2026)
 - **Kontext:** Am 14.11. galt noch „Nameserver bei IONOS lassen“, damit die Mail sicher weiterläuft. Später kamen Dienste dazu, die Cloudflare brauchen (Seelig PDF auf Cloudflare Pages, Wildcard-Zertifikate per DNS-01 für das Home-Agent-Hub).
 - **Entscheidung:** Zone `seelig-designs.eu` liegt bei Cloudflare (`etienne.ns.cloudflare.com`, `liv.ns.cloudflare.com`). Die Domain selbst bleibt bei IONOS registriert.
-- **Folgen:** DNS-Änderungen an der Website jetzt im Cloudflare-Dashboard, nicht mehr bei IONOS. Die Website-Einträge zeigen weiter direkt auf GitHub Pages (Antwort-Header `Server: GitHub.com`).
+- **Folgen:** DNS-Änderungen an der Website jetzt im Cloudflare-Dashboard, nicht mehr bei IONOS. Seit 04.12.2026 läuft die Website selbst auch bei Cloudflare (Antwort-Header `Server: cloudflare`).
 
 ### Redesign als persönliche Visitenkarte (04.12.2026)
 - **Kontext:** Die Seite war ein reines Fotografie-Portfolio. Samuel arbeitet inzwischen als Werkstudent für digitale Projekte und KI-Automatisierung, macht Projektmanagement und lernt über boot.dev programmieren. Für Bewerbungen braucht er eine Seite, die diese drei Teile zusammen zeigt.
 - **Entscheidung:** Die Domain bleibt, das Studio wird zur Rolle. Die Seite erzählt „Sehen · Führen · Betreiben“, zeigt fünf Fallakten und markiert jedes Projekt als **verantwortet**, **KI-gestützt** oder **Nachbau**. Der Satz „Ich bin kein Entwickler. Ich tue nicht so.“ steht sichtbar auf der Startseite.
 - **Fokus (04.12.2026):** Fünf Hauptprojekte: Memory/Brain/Zentrale, Heimserver/Minecraft, Seelig PDF, Aethel Life OS und WetterWallpaper. Mediengewerk bleibt als Station im Werdegang; Wiesbaden.chat und das Prüfwerkzeug sind keine Hauptfälle mehr.
-- **Technik:** Astro mit Content Collections (ein Fall = eine Markdown-Datei), Galerie- und GitHub-Aktivität zur Build-Zeit, Cloudflare Workers als Ziel. Die alten Seiten liegen in `legacy/`; `main` bleibt bis zum Launch unverändert.
-- **Folgen:** Neue Inhalte kosten Minuten statt Abende. Die Datenschutzerklärung nennt bereits Cloudflare; beim Launch muss der tatsächliche Host dazu passen. Die `CNAME`-Datei wird auf Cloudflare nicht mehr gebraucht und liegt im Branch unter `legacy/CNAME`.
+- **Technik:** Astro mit Content Collections (ein Fall = eine Markdown-Datei), Galerie- und GitHub-Aktivität zur Build-Zeit. Die alten Seiten liegen in `legacy/`.
+- **Folgen:** Neue Inhalte kosten Minuten statt Abende; Anleitung in [NEUES-PROJEKT.md](NEUES-PROJEKT.md). Live seit 04.12.2026 (Commit `3aa9870`, danach `c0f665d` mit der Fotoleiste).
+
+### Hosting auf Cloudflare Workers statt GitHub Pages (04.12.2026)
+- **Kontext:** Das Redesign braucht einen Build (Astro), GitHub Pages lieferte nur statische Dateien aus dem Repo-Root. Die DNS-Zone lag ohnehin schon bei Cloudflare.
+- **Entscheidung:** Worker `seelig-designs` mit Static Assets aus `dist/`. Apex und `www` sind Custom Domains des Workers (`wrangler.jsonc`), `src/worker.ts` leitet `www` auf die Hauptadresse. Cloudflare Workers Builds baut und deployt bei jedem Push auf `main` (Build `npm run build`, Deploy `npx wrangler deploy`); kein zeitgesteuerter Neubau. GitHub Pages ist abgeschaltet.
+- **Folgen:** Die vier A-, vier AAAA-Einträge und der `www`-CNAME auf GitHub sind gelöscht; Cloudflare verwaltet die Einträge für die Custom Domains selbst. Mail-Einträge blieben unberührt. Automatischer Neubau beim Push am 04.12. getestet (live nach rund 75 s). Testadresse: `seelig-designs.samuelseelig.workers.dev`.
 
 ## Stolpersteine, die schon einmal passiert sind
 - **Tippfehler in der Custom Domain (14.11.2026):** In GitHub stand `seelig-design.eu` (ohne s). Folge: „DNS check unsuccessful“ und kein HTTPS. Immer die Domain exakt prüfen.
 - **Nicht wiederholt Remove/Save klicken:** Jedes Neu-Speichern der Custom Domain startet die Zertifikatsausstellung neu.
 - **IONOS löschte A/AAAA als Gruppe:** Beim Entfernen des ersten Parkseiten-Eintrags waren alle vier weg.
+- **Custom Domain am Worker scheitert an alten Einträgen (04.12.2026):** `wrangler deploy` bricht mit Code 100117 ab („already has externally managed DNS records“), solange eigene A/AAAA/CNAME für den Namen existieren. Erst löschen, dann deployen. Der Wrangler-Login darf selbst keine DNS-Einträge löschen.
+- **Parallele Commits auf `main` (04.12.2026):** Während das Redesign auf einem Branch lag, kam auf `main` die Lexend-Umstellung dazu. Vor dem Zusammenführen immer `git pull` auf `main` und die Commits ansehen, nie blind überschreiben.
+- **Bilder unter `/img/` werden ein Jahr gecacht** (`immutable` in `public/_headers`). Ein Bild mit gleichem Dateinamen zu ersetzen, wirkt bei Besuchern nicht. Neue Version immer unter neuem Namen ablegen.
 
 ## Offen
 - **DKIM fehlt seit dem Cloudflare-Umzug:** `s1-ionos._domainkey` und `s2-ionos._domainkey` lösen öffentlich nicht auf (geprüft 04.12.2026). In Cloudflare als CNAME auf `s1.dkim.ionos.com` bzw. `s2.dkim.ionos.com` anlegen, **ohne Proxy** (graue Wolke). Ohne DKIM können Mails von `info@seelig-designs.eu` im Spam landen.
-- Restliche Punkte aus [RECHT-UND-HOSTING.md](RECHT-UND-HOSTING.md) (Impressum/Datenschutz auf Deutsch, AVV mit GitHub/Formspree, Search Console).
+- Restliche Punkte aus [RECHT-UND-HOSTING.md](RECHT-UND-HOSTING.md) (AVV mit Cloudflare/Formspree, Search Console).
