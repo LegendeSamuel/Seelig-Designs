@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../data/site";
+import { skills, languages, engagement } from "../data/cv";
 import profil from "../assets/profil.jpg";
 
 const timeline = [
@@ -57,38 +58,6 @@ const timeline = [
   },
 ];
 
-const skills = [
-  {
-    area: "KI und Automatisierung",
-    detail: "LLM-Pipelines, Prompt Engineering, KI-Agenten (Claude Code, OpenCode, Copilot, Antigravity), MCP und agentmemory, RAG",
-    level: "sehr gut",
-  },
-  {
-    area: "Design und Medien",
-    detail: "Adobe InDesign, Premiere Pro, Fotografie, Video",
-    level: "sehr gut",
-  },
-  {
-    area: "Microsoft-Umfeld",
-    detail: "Power Automate, Copilot Studio, Microsoft 365, SharePoint",
-    level: "gut",
-  },
-  {
-    area: "Web",
-    detail: "HTML, CSS, WordPress, Elementor, WooCommerce",
-    level: "gut",
-  },
-  {
-    area: "Projektarbeit",
-    detail: "Projektmethoden, Daily Stand-ups, Dokumentation und Übergaben",
-    level: "gut",
-  },
-  {
-    area: "Entwicklung",
-    detail: "Python, Git, Linux, Docker",
-    level: "Grundkenntnisse",
-  },
-];
 ---
 
 <BaseLayout
@@ -192,47 +161,26 @@ const skills = [
         <div>
           <h2 class="eyebrow" style="margin-bottom: 0.8rem;">Sprachen</h2>
           <dl class="skill-list skill-list--compact">
-            <div class="skill-row">
-              <dt>Deutsch</dt>
-              <dd>Muttersprache</dd>
-              <dd class="level">Muttersprache</dd>
-            </div>
-            <div class="skill-row">
-              <dt>Englisch</dt>
-              <dd>DAAD-Nachweis</dd>
-              <dd class="level">C1</dd>
-            </div>
-            <div class="skill-row">
-              <dt>Französisch</dt>
-              <dd>Schulkenntnisse</dd>
-              <dd class="level">Grundkenntnisse</dd>
-            </div>
-            <div class="skill-row">
-              <dt>Japanisch</dt>
-              <dd>Laufend</dd>
-              <dd class="level">A1</dd>
-            </div>
+            {languages.map((language) => (
+              <div class="skill-row">
+                <dt>{language.name}</dt>
+                <dd>{language.note || language.level}</dd>
+                <dd class="level">{language.level}</dd>
+              </div>
+            ))}
           </dl>
         </div>
 
         <div>
           <h2 class="eyebrow" style="margin-bottom: 0.8rem;">Engagement</h2>
           <ul class="timeline">
-            <li>
-              <span class="year">SoSe 2025</span>
-              <h3>Fachschaftsvorsitzender IMM</h3>
-              <p>Hochschule RheinMain.</p>
-            </li>
-            <li>
-              <span class="year">SoSe 2024</span>
-              <h3>Siegerteam Projektwettbewerb Medienmarketing</h3>
-              <p>Beste Präsentation unter fünf Teams.</p>
-            </li>
-            <li>
-              <span class="year">2022 – 2023</span>
-              <h3>Betreuer Ferienspiele Heppenheim</h3>
-              <p>Verantwortung für Gruppen und Programm.</p>
-            </li>
+            {engagement.map((item) => (
+              <li>
+                <span class="year">{item.period}</span>
+                <h3>{item.title}</h3>
+                <p>{item.note}.</p>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

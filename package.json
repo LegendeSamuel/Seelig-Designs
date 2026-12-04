@@ -13,6 +13,7 @@
     "dev": "astro dev",
     "build": "npm run gallery && npm run activity && astro build",
     "preview": "astro preview",
+    "cv": "astro build && node scripts/cv-pdf.mjs",
     "gallery": "node scripts/build-gallery.mjs",
     "activity": "node scripts/fetch-activity.mjs"
   },
@@ -22,6 +23,7 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
+    "qrcode": "^1.5.4",
     "wrangler": "^4.171.0"
   }
 }

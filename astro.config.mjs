@@ -13,6 +13,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes("/impressum/") &&
         !page.includes("/datenschutz/") &&
+        !page.includes("/cv/print/") &&
         !page.includes("/404"),
     }),
   ],

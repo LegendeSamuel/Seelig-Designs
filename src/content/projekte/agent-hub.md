@@ -18,6 +18,11 @@ stack:
 order: 1
 featured: true
 cover: "console"
+cv:
+  title: "Agent-Hub: vier Agenten, ein Gedächtnis"
+  note: "privat"
+  points:
+    - "Vier Agenten, mehrere Geräte, ein Gedächtnis; Konzept, Architektur und Betrieb"
 limit: "Kein öffentliches Produkt: Zentrale und Gedächtnis laufen nur im Heimnetz und über WireGuard. agentmemory ist ein Open-Source-Werkzeug, das ich eingerichtet habe und betreibe. Der eigene Code ist mit KI-Unterstützung entstanden; Architektur, Einrichtung und Betrieb sind meine Arbeit."
 ---
 

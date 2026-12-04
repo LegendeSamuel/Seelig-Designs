@@ -18,7 +18,7 @@ Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/READ
 - Keine Code-Autorenschaft behaupten, die nicht stimmt. Rollen, KI-Anteil und Grenzen stehen in `limit`.
 - Forks und Nachbauten nur als Lernprojekt, nie als eigene Arbeit.
 - Galerie: `npm run gallery`; Aktivität: `npm run activity`. Der Build ruft beides auf.
-- Der CV liegt in `public/cv/Samuel-Seelig-Lebenslauf.pdf`.
+- Der CV liegt in `public/cv/Samuel-Seelig-Lebenslauf.pdf` und wird **erzeugt**, nicht gepflegt: `npm run cv` baut `src/pages/cv/print.astro` (A4, Lexend, Tokens aus `design-system/tokens.css`) über Chrome und prüft Seitenzahl, Überlauf und Fußzeilen-Überdeckung. Inhalte stehen in `src/data/cv.ts` (Kenntnisse, Sprachen, Engagement — dieselbe Quelle wie `/ueber/`) und in den `cv:`-Blöcken der Fallakten. Nie direkt im PDF ändern; nie zweite Listen anlegen.
 - Hero-Clip der Startseite: `public/video/hero.mp4` (9 s, 1280×720, 6 MB), gesteuert von `src/scripts/hero-video.ts`. Lädt erst nach dem Seitenaufbau, nur ab 700 px Breite, nie bei reduzierter Bewegung oder Datensparmodus; pausiert außerhalb des Sichtbereichs. Das Standbild darunter bleibt die Grundlage.
 - Bilder: `public/img/` (Galerie in `gallery/<Kategorie>/`, Favoriten in `featured/`), ausgeliefert vom selben Worker, kein externer Bilddienst. `/img/*` ist ein Jahr `immutable` gecacht: ersetzte Bilder immer neu benennen. Fotoleiste der Startseite: Ordner `src/assets/fotoleiste/` (Dateiname steuert Reihenfolge, Beschriftung und Ausschnitt, siehe `LIESMICH.md` dort; von Astro optimiert, daher nicht vom Ein-Jahres-Cache betroffen).
 

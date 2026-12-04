@@ -1,12 +1,13 @@
 # ACTIVE_STATE – Seelig-Designs
 
-- **Last Updated:** 04.12.2026
+- **Last Updated:** 05.12.2026
 - **Active Agent:** OpenCode
 - **Current Goal:** Redesign ist live auf `seelig-designs.eu` (Cloudflare Workers). Pflege und kleine Verbesserungen.
 
 ## Stand
 - `main` = Live-Stand; Push auf `main` baut und deployt automatisch (Workers Builds, ca. 75 s).
-- Fünf Fallakten, Lab, Fotografie, Lichtpunkt, Fotoleiste (13 Bilder), Schrift Lexend lokal.
+- Fünf Fallakten, Lab (inkl. `slopcheck`), Fotografie, Lichtpunkt, Fotoleiste (13 Bilder), Schrift Lexend lokal.
+- Lebenslauf entsteht aus `src/data/cv.ts` + den `cv:`-Blöcken der Fallakten (`npm run cv` → `public/cv/Samuel-Seelig-Lebenslauf.pdf`); `/ueber/` importiert Kenntnisse, Sprachen und Engagement aus derselben Quelle.
 - Neues Projekt aufnehmen: `docs/NEUES-PROJEKT.md`.
 
 ## Nächste Schritte

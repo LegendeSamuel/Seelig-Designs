@@ -18,6 +18,11 @@ stack:
 order: 3
 featured: true
 cover: "pdf"
+cv:
+  title: "Seelig PDF: 33 Werkzeuge, kein Upload"
+  note: "öffentlich, pdf.seelig-designs.eu"
+  points:
+    - "33 lokale Werkzeuge ohne Upload; Produkt, Anforderungen, Tests und Release"
 limit: "Der Code ist KI-gestützt entstanden. Meine Arbeit waren Anforderungen, Prüfung, Tests und das Release. Die macOS-Version ist noch nicht signiert."
 link: "https://pdf.seelig-designs.eu"
 linkLabel: "pdf.seelig-designs.eu"

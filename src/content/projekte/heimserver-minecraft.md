@@ -19,6 +19,11 @@ stack:
 order: 2
 featured: true
 cover: "server"
+cv:
+  title: "Heimserver und Minecraft auf Abruf"
+  note: "privat"
+  points:
+    - "Ubuntu Server mit LUKS, Docker und WireGuard; Spiele-PC wacht per Anruf auf"
 limit: "Ein Laptop, ein Standort, kein Rechenzentrum und kein Hochverfügbarkeits-Setup. Ein Backup mit Wiederherstellungstest fehlt noch; bis dahin liegen keine echten Dokumente in Paperless. Das Repo ist privat."
 ---
 

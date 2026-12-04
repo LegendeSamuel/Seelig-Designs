@@ -79,6 +79,18 @@ export const lab: LabItem[] = [
     order: 5,
   },
   {
+    id: "slopcheck",
+    title: "slopcheck",
+    short:
+      "Prüfwerkzeug für KI-typische Formulierungen in deutschen und englischen Texten: Floskeln, Satzschablonen, falsche Typografie, unbelegte Zahlen.",
+    role: "Regelwerk, Testfälle, Pflege",
+    badge: "ki",
+    facts: ["550.000 Wörter getestet", "80+ Regressionstests", "Plugin für Claude und Antigravity"],
+    visibility: "private",
+    visibilityNote: "Privates Repo · Werkzeug für eigene Texte",
+    order: 7,
+  },
+  {
     id: "nachbauten",
     title: "VoiceStudio und photoshop-replica",
     short:

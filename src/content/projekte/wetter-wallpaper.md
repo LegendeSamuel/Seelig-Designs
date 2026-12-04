@@ -16,6 +16,11 @@ stack:
 order: 5
 featured: true
 cover: "weather"
+cv:
+  title: "WetterWallpaper: das Foto wird zur Wetterszene"
+  note: "Open Source, Android"
+  points:
+    - "Live-Wallpaper, das ein Foto in Ebenen trennt und Wetter darüberlegt"
 limit: "Der Code ist KI-gestützt entstanden. Das Repo ist öffentlich; Version 1.0 und der Play Store warten noch auf meine Freigabe."
 link: "https://github.com/LegendeSamuel/WetterWallpaper"
 linkLabel: "GitHub-Repo ansehen"

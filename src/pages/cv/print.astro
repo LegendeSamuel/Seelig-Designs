@@ -1,0 +1,257 @@
+---
+/**
+ * Druckvorlage des Lebenslaufs. Kein Teil der Website-Navigation.
+ * `npm run cv` rendert diese Seite über Chrome zu
+ * public/cv/Samuel-Seelig-Lebenslauf.pdf.
+ */
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import QRCode from "qrcode";
+import profil from "../../assets/profil.jpg";
+import { cv, skills, languages, engagement } from "../../data/cv";
+import "../../styles/cv-print.css";
+
+/** Die fünf Fallakten, die auch auf der Website unter „Arbeiten“ stehen. */
+const cvProjekte = (await getCollection("projekte"))
+  .filter((entry) => entry.data.featured && entry.data.cv)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    year: String(entry.data.year),
+    title: entry.data.cv!.title,
+    note: entry.data.cv!.note,
+    points: entry.data.cv!.points,
+  }));
+
+const qr = await QRCode.toString(cv.samples.url, {
+  type: "svg",
+  margin: 0,
+  errorCorrectionLevel: "M",
+  color: { dark: "#121212", light: "#ffffff" },
+});
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Lebenslauf – {cv.name}</title>
+    <meta
+      name="description"
+      content="Lebenslauf Samuel Seelig, Stand {cv.stand}."
+    />
+  </head>
+  <body>
+    <!-- Seite 1 -->
+    <article class="page">
+      <header class="head">
+        <div class="brand">
+          <img src="/img/Logo_blk.svg" alt="" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-name">{cv.name}</span>
+        </div>
+        <div class="meta">
+          <span>Lebenslauf · Stand {cv.stand}</span>
+          <span>International Media Management · Hochschule RheinMain</span>
+        </div>
+      </header>
+
+      <div class="intro">
+        <div class="intro-text">
+          <h1>{cv.name}</h1>
+          <p class="role">{cv.role}</p>
+          <p class="summary">{cv.summary}</p>
+        </div>
+        <div class="intro-photo">
+          <Image
+            src={profil}
+            alt="Portrait von Samuel Seelig"
+            width={640}
+            format="webp"
+            quality={90}
+          />
+        </div>
+      </div>
+
+      <div class="contact">
+        <div>
+          <p>{cv.contact.email}</p>
+          <p>{cv.contact.phone}</p>
+          <p>{cv.contact.github}</p>
+        </div>
+        <div>
+          <p>{cv.contact.street}</p>
+          <p>{cv.contact.city}</p>
+        </div>
+      </div>
+
+      <h2>Praktische Erfahrung</h2>
+
+      {
+        cv.experience.map((station) => (
+          <div class="entry">
+            <div class="period">{station.period}</div>
+            <div>
+              <p class="entry-title">
+                {station.title}
+                {station.org && <span class="entry-org"> · {station.org}</span>}
+              </p>
+              {station.note && <p class="entry-note">{station.note}</p>}
+              {station.points && (
+                <ul class="points">
+                  {station.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </article>
+
+    <!-- Seite 2 -->
+    <article class="page">
+      <header class="head">
+        <div class="brand">
+          <img src="/img/Logo_blk.svg" alt="" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-name">{cv.name}</span>
+        </div>
+        <div class="meta">
+          <span>Lebenslauf · Seite 2</span>
+        </div>
+      </header>
+
+      <h2>Ausgewählte Projekte</h2>
+
+      {
+        cvProjekte.map((projekt) => (
+          <div class="entry">
+            <div class="period">{projekt.year}</div>
+            <div>
+              <p class="entry-title">
+                {projekt.title}
+                {projekt.note && (
+                  <span class="entry-org"> · {projekt.note}</span>
+                )}
+              </p>
+              {projekt.points && projekt.points.length > 0 && (
+                <ul class="points">
+                  {projekt.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))
+      }
+
+      <h2>Bildung</h2>
+
+      {
+        cv.education.map((station) => (
+          <div class="entry">
+            <div class="period">{station.period}</div>
+            <div>
+              <p class="entry-title">
+                {station.title}
+                {station.org && <span class="entry-org"> · {station.org}</span>}
+              </p>
+              {station.note && <p class="entry-note">{station.note}</p>}
+              {station.points && (
+                <ul class="points">
+                  {station.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))
+      }
+
+      <h2>Kenntnisse</h2>
+
+      <dl class="skills">
+        {
+          skills.map((skill) => (
+            <div class="skill">
+              <dt>{skill.area}</dt>
+              <dd>{skill.detail}</dd>
+              <dd class="level">{skill.level}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="columns">
+        <div>
+          <h3>Sprachen</h3>
+          <ul class="plain">
+            {
+              languages.map((language) => (
+                <li>
+                  <strong>{language.name}</strong> {language.level}
+                  {language.note && (
+                    <span class="muted"> ({language.note})</span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h3>Engagement und Auszeichnungen</h3>
+          <ul class="plain">
+            {
+              engagement.map((item) => (
+                <li>
+                  <span class="when">{item.period}</span>{" "}
+                  <strong>{item.title}</strong> · {item.note}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h3>Interessen</h3>
+          <ul class="plain">
+            {
+              cv.interests.map((interest) => (
+                <li>{interest}</li>
+              ))
+            }
+          </ul>
+          <h3 class="sub">Sonstiges</h3>
+          <ul class="plain">
+            {
+              cv.misc.map((item) => (
+                <li>{item}</li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <div>
+          <p class="foot-label">Referenz</p>
+          <p>
+            <strong>{cv.reference.name}</strong> · {cv.reference.role}
+          </p>
+          <p>{cv.reference.phone} · {cv.reference.email}</p>
+        </div>
+        <div class="foot-samples">
+          <p class="foot-label">Arbeitsproben</p>
+          <p>{cv.samples.label}</p>
+        </div>
+        <div class="foot-qr" set:html={qr} aria-hidden="true"></div>
+      </footer>
+    </article>
+  </body>
+</html>

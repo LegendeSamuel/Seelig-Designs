@@ -18,6 +18,11 @@ stack:
 order: 4
 featured: true
 cover: "crystal"
+cv:
+  title: "Aethel Life OS"
+  note: "privates Produkt, geschlossene Testphase"
+  points:
+    - "Flutter-App mit Firebase und Cloud Run; neun Tage von der Idee bis v1.12"
 limit: "Privates Repo, kein öffentlicher Link. Der Code ist KI-gestützt entstanden; Produkt, Tests und Release liegen bei mir. Ich zeige die App gern im Gespräch."
 ---
 

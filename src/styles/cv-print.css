@@ -1,0 +1,415 @@
+/* Lebenslauf – Druckvorlage.
+   Wird von src/pages/cv/print.astro geladen und mit `npm run cv`
+   über Chrome zu public/cv/Samuel-Seelig-Lebenslauf.pdf gerendert.
+
+   Weißes Papier, Tinte in --on-accent, ein Akzent: Amber. Lexend über
+   design-system/tokens.css. Keine neuen Farben. */
+
+@import "../../design-system/tokens.css";
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+p {
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 9.6pt;
+  font-weight: 300;
+  line-height: 1.45;
+  color: #121212;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: 9.5mm 14mm 18mm 20mm;
+  overflow: hidden;
+  background: #ffffff;
+  break-after: page;
+  page-break-after: always;
+}
+
+.page:last-of-type {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+/* Amber: L auf der Seite, oben und links. */
+.page::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2.6mm;
+  background: var(--amber);
+}
+
+.page::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.6mm;
+  background: var(--amber);
+}
+
+/* ---------- Kopf ---------- */
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6mm;
+  padding-bottom: 2.3mm;
+  border-bottom: 0.3mm solid #121212;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 2.6mm;
+}
+
+.brand img {
+  width: 7.2mm;
+  height: auto;
+  display: block;
+}
+
+.brand-divider {
+  width: 0.2mm;
+  height: 6.2mm;
+  background: #121212;
+}
+
+.brand-name {
+  font-size: 11.5pt;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.meta {
+  text-align: right;
+  font-size: 6.4pt;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  color: #6f6f6f;
+  padding-top: 0.6mm;
+}
+
+.meta span {
+  display: block;
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  display: flex;
+  gap: 9mm;
+  margin-top: 6mm;
+}
+
+.intro-text {
+  flex: 1;
+  min-width: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 36pt;
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.role {
+  margin: 2.2mm 0 0;
+  font-size: 12.4pt;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--amber);
+}
+
+.summary {
+  margin: 3.2mm 0 0;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: #2b2b2b;
+  max-width: 128mm;
+}
+
+.intro-photo {
+  flex: none;
+  width: 40mm;
+}
+
+.intro-photo img {
+  display: block;
+  width: 40mm;
+  height: 50mm;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* ---------- Kontakt ---------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 8mm;
+  margin-top: 3mm;
+  padding-left: 4mm;
+  border-left: 0.55mm solid var(--amber);
+  font-size: 8.8pt;
+  line-height: 1.6;
+  color: #2b2b2b;
+}
+
+/* ---------- Abschnitte ---------- */
+
+h2 {
+  margin: 3.6mm 0 1.9mm;
+  padding-bottom: 1.3mm;
+  font-size: 14pt;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  border-bottom: 0.22mm solid #d6d6d6;
+}
+
+h2:first-of-type {
+  margin-top: 5.5mm;
+}
+
+/* ---------- Einträge (Erfahrung, Bildung, Projekte) ---------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 26mm 1fr;
+  gap: 0 4.5mm;
+  padding: 1.4mm 0;
+  border-bottom: 0.18mm solid #ededed;
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.period {
+  padding-top: 0.45mm;
+  font-size: 7.7pt;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--amber);
+}
+
+.entry-title {
+  margin: 0;
+  font-size: 9.4pt;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.entry-org {
+  font-weight: 300;
+  color: #5c5c5c;
+}
+
+.entry-note {
+  margin: 0.5mm 0 0;
+  font-size: 8.8pt;
+  line-height: 1.45;
+  color: #3d3d3d;
+}
+
+.points {
+  list-style: none;
+  margin: 1.1mm 0 0;
+  padding: 0;
+}
+
+.points li {
+  position: relative;
+  margin-top: 0.55mm;
+  padding-left: 3.2mm;
+  font-size: 8.5pt;
+  line-height: 1.44;
+  color: #333333;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.45mm;
+  width: 1.05mm;
+  height: 1.05mm;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+/* ---------- Kenntnisse ---------- */
+
+.skills {
+  margin: 0;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 40mm 1fr 25mm;
+  gap: 0 4mm;
+  align-items: baseline;
+  padding: 0.95mm 0;
+  border-bottom: 0.18mm solid #ededed;
+}
+
+.skill:last-child {
+  border-bottom: 0;
+}
+
+.skill dt {
+  font-size: 8.8pt;
+  font-weight: 500;
+}
+
+.skill dd {
+  margin: 0;
+  font-size: 8.6pt;
+  line-height: 1.35;
+  color: #333333;
+}
+
+.skill .level {
+  text-align: right;
+  font-style: italic;
+  color: var(--amber);
+}
+
+/* ---------- Sprachen, Engagement, Interessen ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1fr;
+  gap: 0 7mm;
+  margin-top: 3.4mm;
+}
+
+.columns h3 {
+  margin: 0 0 1.6mm;
+  font-size: 8.4pt;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.columns h3 + * {
+  margin-top: 0;
+}
+
+.columns .sub {
+  margin-top: 4mm;
+}
+
+.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 8.3pt;
+  line-height: 1.35;
+  color: #333333;
+}
+
+.plain li {
+  margin-bottom: 0.4mm;
+}
+
+.plain strong {
+  font-weight: 500;
+  color: #121212;
+}
+
+.plain .muted {
+  color: #6a6a6a;
+}
+
+.plain .when {
+  font-size: 7.6pt;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+/* ---------- Fuß ---------- */
+
+.foot {
+  position: absolute;
+  left: 20mm;
+  right: 14mm;
+  bottom: 8mm;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto;
+  gap: 6mm;
+  align-items: end;
+  padding-top: 2mm;
+  border-top: 0.22mm solid #d6d6d6;
+  font-size: 8pt;
+  line-height: 1.45;
+  color: #333333;
+}
+
+.foot-label {
+  margin: 0 0 1.2mm;
+  font-size: 6.6pt;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6f6f6f;
+}
+
+.foot p {
+  margin: 0;
+}
+
+.foot strong {
+  font-weight: 500;
+  color: #121212;
+}
+
+.foot-samples {
+  text-align: right;
+}
+
+.foot-qr {
+  width: 13mm;
+  height: 13mm;
+}
+
+.foot-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
