@@ -1546,15 +1546,55 @@ button {
 }
 
 .photo-strip {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 1.15rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
   padding: 0.8rem var(--gutter) 1.6rem;
   scrollbar-width: none;
   cursor: grab;
-  touch-action: pan-y pinch-zoom;
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-strip {
+    scroll-behavior: smooth;
+  }
+}
+
+.photo-strip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Passen alle Bilder in die Breite, stehen sie mittig statt links.
+   auto-Margins zentrieren, ohne den Anfang unerreichbar zu machen. */
+.photo-strip > :first-child {
+  margin-inline-start: auto;
+}
+
+.photo-strip > :last-child {
+  margin-inline-end: auto;
+}
+
+.strip-btn[data-direction] {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.strip-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.strip-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .photo-strip::-webkit-scrollbar {
@@ -1564,10 +1604,13 @@ button {
 .photo-strip.is-dragging {
   cursor: grabbing;
   user-select: none;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 .photo-card {
   flex: 0 0 auto;
+  scroll-snap-align: center;
   width: clamp(14.5rem, 23vw, 20.5rem);
   padding: 0.6rem;
   border: 1px solid var(--line-subtle);

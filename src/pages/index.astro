@@ -8,6 +8,7 @@ import LabCard from "../components/LabCard.astro";
 import { site } from "../data/site";
 import { lab } from "../data/lab";
 import profil from "../assets/profil.jpg";
+import galleryData from "../data/gallery.json";
 
 const projekte = (await getCollection("projekte")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -17,7 +18,12 @@ const labPreview = lab
   .filter((item) => item.visibility !== "study")
   .slice(0, 3);
 
-const photoStrip = [
+// Fotoleiste: drei feste Lieblingsbilder vorn, danach automatisch je zwei
+// Hochformat-Bilder pro Galerie-Kategorie (aus src/data/gallery.json).
+// Doppelte Motive (z. B. IMG_2449 und IMG_2449-2) werden übersprungen.
+type StripPhoto = { src: string; alt: string; caption: string; position: string };
+
+const pinned: StripPhoto[] = [
   {
     src: "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527112.webp",
     alt: "Goldene Sonnenstrahlen durch Wolken über dem weiten Meer",
@@ -37,6 +43,34 @@ const photoStrip = [
     position: "50% 25%",
   },
 ];
+
+const PER_CATEGORY = 2;
+const motif = (src: string) =>
+  src.split("/").pop()!.replace(/\.[a-z]+$/i, "").replace(/-\d+$/, "");
+const seen = new Set(pinned.map((photo) => motif(photo.src)));
+const picked: StripPhoto[][] = galleryData.map((category) =>
+  category.images
+    .filter((image) => image.height >= image.width)
+    .filter((image) => {
+      const key = motif(image.src);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, PER_CATEGORY)
+    .map((image) => ({
+      src: image.src,
+      alt: image.alt,
+      caption: category.name,
+      position: "50% 30%",
+    })),
+);
+// Kategorien abwechselnd einreihen statt blockweise.
+const automatic: StripPhoto[] = [];
+for (let round = 0; round < PER_CATEGORY; round++) {
+  for (const list of picked) if (list[round]) automatic.push(list[round]);
+}
+const photoStrip = [...pinned, ...automatic];
 ---
 
 <BaseLayout
@@ -363,15 +397,27 @@ const photoStrip = [
       />
     </div>
 
-    <div class="photo-strip-wrap">
+    <div class="photo-strip-wrap" data-photo-strip aria-roledescription="Karussell" aria-label="Ausgewählte Fotografien" role="region">
+      <div class="shell strip-toolbar">
+        <span class="mono strip-hint">{photoStrip.length} Bilder · ziehen, wischen oder Pfeiltasten</span>
+        <div class="strip-controls">
+          <button class="strip-btn" type="button" data-direction="previous" aria-label="Vorheriges Foto">←</button>
+          <button class="strip-btn" type="button" data-direction="next" aria-label="Nächstes Foto">→</button>
+        </div>
+      </div>
       <div
         class="photo-strip"
         tabindex="0"
         role="group"
-        aria-label="Ausgewählte Fotografien"
+        aria-label="Fotos"
       >
-        {photoStrip.map((photo) => (
-          <figure class="photo-card">
+        {photoStrip.map((photo, index) => (
+          <figure
+            class="photo-card"
+            role="group"
+            aria-roledescription="Foto"
+            aria-label={`${index + 1} von ${photoStrip.length}`}
+          >
             <div class="photo-card__media">
               <img
                 src={photo.src}
@@ -387,6 +433,7 @@ const photoStrip = [
           </figure>
         ))}
       </div>
+      <p class="visually-hidden" role="status" aria-live="polite"></p>
     </div>
 
     <div class="shell">
@@ -434,4 +481,7 @@ const photoStrip = [
       </div>
     </div>
   </section>
+  <script>
+    import "../scripts/photo-strip";
+  </script>
 </BaseLayout>
