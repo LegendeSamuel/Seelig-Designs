@@ -548,7 +548,8 @@ button {
   overflow: hidden;
 }
 
-.hero-backdrop img {
+.hero-backdrop img,
+.hero-video {
   display: block;
   width: 100%;
   height: 100%;
@@ -556,6 +557,25 @@ button {
   object-position: 50% 45%;
   opacity: 0.5;
   filter: brightness(0.72) saturate(1.12);
+}
+
+/* Clip liegt über dem Standbild und blendet erst ein, wenn er läuft. */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero-video.is-playing {
+  opacity: 0.9;
+  filter: brightness(0.85) saturate(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
 }
 
 .hero-backdrop::after {

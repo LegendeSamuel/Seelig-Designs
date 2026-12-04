@@ -19,6 +19,7 @@ Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/READ
 - Forks und Nachbauten nur als Lernprojekt, nie als eigene Arbeit.
 - Galerie: `npm run gallery`; Aktivität: `npm run activity`. Der Build ruft beides auf.
 - Der CV liegt in `public/cv/Samuel-Seelig-Lebenslauf.pdf`.
+- Hero-Clip der Startseite: `public/video/hero.mp4` (9 s, 1280×720, 6 MB), gesteuert von `src/scripts/hero-video.ts`. Lädt erst nach dem Seitenaufbau, nur ab 700 px Breite, nie bei reduzierter Bewegung oder Datensparmodus; pausiert außerhalb des Sichtbereichs. Das Standbild darunter bleibt die Grundlage.
 - Bilder: `public/img/` (Galerie in `gallery/<Kategorie>/`, Favoriten in `featured/`), ausgeliefert vom selben Worker, kein externer Bilddienst. `/img/*` ist ein Jahr `immutable` gecacht: ersetzte Bilder immer neu benennen. Fotoleiste der Startseite: Ordner `src/assets/fotoleiste/` (Dateiname steuert Reihenfolge, Beschriftung und Ausschnitt, siehe `LIESMICH.md` dort; von Astro optimiert, daher nicht vom Ein-Jahres-Cache betroffen).
 
 ## Betrieb und Doku

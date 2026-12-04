@@ -12,7 +12,7 @@
 ## Nächste Schritte
 1. DKIM für IONOS-Mail in Cloudflare nachtragen (`s1-ionos._domainkey`, `s2-ionos._domainkey`, CNAME, ohne Proxy).
 2. Aethel: Sprite-Zahl prüfen (127 laut ACTIVE_STATE, 125 laut Projektverlauf v1.11).
-3. Optional: Lighthouse mobil.
+3. Optional: Lighthouse mobil; `hero.mp4` mit ffmpeg verkleinern (6 MB → ca. 1,5 MB), ggf. Clip als Banner auf Unterseiten.
 
 ## Fotoleiste
 - Bilder in `src/assets/fotoleiste/` legen (Schema in `LIESMICH.md` dort), pushen, fertig.
