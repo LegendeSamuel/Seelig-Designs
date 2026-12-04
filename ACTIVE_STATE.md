@@ -12,7 +12,10 @@
 ## Nächste Schritte
 1. DKIM für IONOS-Mail in Cloudflare nachtragen (`s1-ionos._domainkey`, `s2-ionos._domainkey`, CNAME, ohne Proxy).
 2. Aethel: Sprite-Zahl prüfen (127 laut ACTIVE_STATE, 125 laut Projektverlauf v1.11).
-3. Optional: Lighthouse mobil, Bilder der Fotoleiste in kleineren Größen ausliefern.
+3. Optional: Lighthouse mobil.
+
+## Fotoleiste
+- Bilder in `src/assets/fotoleiste/` legen (Schema in `LIESMICH.md` dort), pushen, fertig.
 
 ## Dead Ends / Fallen
 - Custom Domain scheitert, solange eigene A/AAAA/CNAME existieren (Code 100117).

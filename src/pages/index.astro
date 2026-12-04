@@ -8,7 +8,7 @@ import LabCard from "../components/LabCard.astro";
 import { site } from "../data/site";
 import { lab } from "../data/lab";
 import profil from "../assets/profil.jpg";
-import galleryData from "../data/gallery.json";
+import type { ImageMetadata } from "astro";
 
 const projekte = (await getCollection("projekte")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -18,59 +18,33 @@ const labPreview = lab
   .filter((item) => item.visibility !== "study")
   .slice(0, 3);
 
-// Fotoleiste: drei feste Lieblingsbilder vorn, danach automatisch je zwei
-// Hochformat-Bilder pro Galerie-Kategorie (aus src/data/gallery.json).
-// Doppelte Motive (z. B. IMG_2449 und IMG_2449-2) werden übersprungen.
-type StripPhoto = { src: string; alt: string; caption: string; position: string };
-
-const pinned: StripPhoto[] = [
-  {
-    src: "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527112.webp",
-    alt: "Goldene Sonnenstrahlen durch Wolken über dem weiten Meer",
-    caption: "Landschaft · Horizont",
-    position: "50% 45%",
-  },
-  {
-    src: "/img/featured/SS---5-Stars-15.webp",
-    alt: "Stilisiertes Portrait mit violettem Neonlicht",
-    caption: "Stylized · Portrait",
-    position: "50% 8%",
-  },
-  {
-    src: "/img/featured/IMG_2419.jpg",
-    alt: "Hochzeitsfotografie von Samuel Seelig",
-    caption: "Hochzeit · Reportage",
-    position: "50% 25%",
-  },
-];
-
-const PER_CATEGORY = 2;
-const motif = (src: string) =>
-  src.split("/").pop()!.replace(/\.[a-z]+$/i, "").replace(/-\d+$/, "");
-const seen = new Set(pinned.map((photo) => motif(photo.src)));
-const picked: StripPhoto[][] = galleryData.map((category) =>
-  category.images
-    .filter((image) => image.height >= image.width)
-    .filter((image) => {
-      const key = motif(image.src);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .slice(0, PER_CATEGORY)
-    .map((image) => ({
-      src: image.src,
-      alt: image.alt,
-      caption: category.name,
-      position: "50% 30%",
-    })),
+// Fotoleiste: zeigt genau die Bilder aus src/assets/fotoleiste/,
+// sortiert nach Dateiname. Schema: 01_Beschriftung-Mit-Teilen_oben.jpg
+//   01_            Reihenfolge
+//   Beschriftung   "-" wird zu " · " (Landschaft-Horizont → Landschaft · Horizont)
+//   _oben/_mitte/_unten  optional: welcher Bildteil im Hochformat-Ausschnitt bleibt
+// Astro verkleinert die Bilder beim Build auf passende WebP-Größen.
+const stripFiles = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/fotoleiste/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}",
+  { eager: true },
 );
-// Kategorien abwechselnd einreihen statt blockweise.
-const automatic: StripPhoto[] = [];
-for (let round = 0; round < PER_CATEGORY; round++) {
-  for (const list of picked) if (list[round]) automatic.push(list[round]);
-}
-const photoStrip = [...pinned, ...automatic];
+const focus: Record<string, string> = { oben: "50% 10%", mitte: "50% 50%", unten: "50% 85%" };
+
+const photoStrip = Object.entries(stripFiles)
+  .sort(([a], [b]) => a.localeCompare(b, "de", { numeric: true }))
+  .map(([path, module]) => {
+    const name = path.split("/").pop()!.replace(/\.[^.]+$/, "");
+    const parts = name.replace(/^\d+[_-]?/, "").split("_");
+    const crop = focus[parts.at(-1)?.toLowerCase() ?? ""];
+    if (crop) parts.pop();
+    const caption = parts.join(" ").split("-").filter(Boolean).join(" · ");
+    return {
+      image: module.default,
+      caption,
+      alt: `Fotografie von Samuel Seelig: ${caption}`,
+      position: crop ?? "50% 30%",
+    };
+  });
 ---
 
 <BaseLayout
@@ -419,11 +393,13 @@ const photoStrip = [...pinned, ...automatic];
             aria-label={`${index + 1} von ${photoStrip.length}`}
           >
             <div class="photo-card__media">
-              <img
-                src={photo.src}
+              <Image
+                src={photo.image}
                 alt={photo.alt}
-                width="800"
-                height="1000"
+                widths={[320, 480, 720]}
+                sizes="(max-width: 600px) 15rem, 21rem"
+                format="webp"
+                quality={80}
                 style={`object-position: ${photo.position}`}
                 loading="lazy"
                 decoding="async"
