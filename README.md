@@ -71,7 +71,7 @@ Farben, Schrift, Abstände und Komponenten sind in [`design-system/`](design-sys
 
 - `tokens.json` ist die Quelle aller Tokens, `tokens.css` die CSS-Variante.
 - Pro Komponente gibt es eine `README.md` und eine `preview.html`.
-- Markenfarbe ist Amber `#f2a007` auf fast schwarzem Grund `#121212`. Schrift ist Sofia Pro, leicht und groß gesetzt.
+- Markenfarbe ist Amber `#f2a007` auf fast schwarzem Grund `#121212`. Schrift ist Lexend (SIL OFL 1.1), leicht und groß gesetzt.
 
 Texte auf der Website: Deutsch zuerst, Du-Form, ohne Emoji. Hinweise für Coding-Agents stehen in [`AGENTS.md`](AGENTS.md).
 
@@ -81,7 +81,7 @@ GitHub Pages veröffentlicht den Stand von `main` direkt aus dem Repository-Root
 
 ## Rechtliches
 
-© Samuel Seelig. Alle Rechte vorbehalten. Das Repository ist öffentlich einsehbar, aber nicht frei lizenziert: Fotos, Videos, Logos, Texte, Design System und Code dürfen ohne Zustimmung nicht weiterverwendet werden. Details und Hinweise zu Bestandteilen Dritter (Sofia Pro, HTML5 Boilerplate) in [`LICENSE.txt`](LICENSE.txt).
+© Samuel Seelig. Alle Rechte vorbehalten. Das Repository ist öffentlich einsehbar, aber nicht frei lizenziert: Fotos, Videos, Logos, Texte, Design System und Code dürfen ohne Zustimmung nicht weiterverwendet werden. Details und Hinweise zu Bestandteilen Dritter (Lexend, HTML5 Boilerplate) in [`LICENSE.txt`](LICENSE.txt).
 
 ## Kontakt
 

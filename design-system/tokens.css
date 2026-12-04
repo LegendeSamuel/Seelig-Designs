@@ -1,7 +1,7 @@
 /* Seelig Designs – Design Tokens.
    Generiert aus design-system/tokens.json (Export des Claude Design Systems).
    Nicht von Hand ändern: Quelle ist tokens.json. */
-@import url("https://use.typekit.net/ycu3fcu.css");
+@import url("../css/lexend.css");
 
 :root {
   color-scheme: dark;
@@ -52,7 +52,7 @@
   --scrim-counter: rgba(0, 0, 0, 0.4);
 
   /* Schrift */
-  --font-sans: "sofia-pro", sans-serif;
+  --font-sans: "Lexend", sans-serif;
   --type-display-size: clamp(2rem, 5vw, 4rem); --type-display-weight: 200; --type-display-line-height: 1.2;
   --type-stat-size: 56px; --type-stat-weight: 200; --type-stat-line-height: 1;
   --type-section-title-size: 48px; --type-section-title-weight: 300;

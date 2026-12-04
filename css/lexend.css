@@ -1,0 +1,9 @@
+/* Lexend (SIL OFL 1.1, siehe OFL-Lexend.txt), variabler Schnitt 100-900.
+   Wird lokal ausgeliefert; keine Requests an Adobe Fonts, Google Fonts oder andere Dienste. */
+@font-face {
+  font-family: 'Lexend';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('lexend-var.woff2') format('woff2');
+}

@@ -12,7 +12,7 @@ The pill-shaped, amber-outlined call to action (`.cta-button`) — the site's on
 - `cta-button--block` for full-width use (cookie banner, form submit).
 
 ## Anatomy & values
-- Padding `0.8rem 2rem 1rem` (the extra bottom pixel optically centres Sofia Pro caps), border `2px solid amber`, radius `radius-pill`, text `button` style (16px/600/uppercase/1px).
+- Padding `0.8rem 2rem 1rem` (the extra bottom pixel optically centres the caps), border `2px solid amber`, radius `radius-pill`, text `button` style (16px/600/uppercase/1px).
 - Rest: transparent fill, `text` label.
 - Hover: fills `accent`, label turns `on-accent`, lifts `translateY(-3px)` with `shadow-lift`. Transition 0.3s ease.
 - Focus: 3px `amber` outline, 2px offset.

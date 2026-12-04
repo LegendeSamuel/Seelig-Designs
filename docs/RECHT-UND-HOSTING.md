@@ -21,14 +21,22 @@ und Hinweistext gezeigt; das echte iframe (über `youtube-nocookie.com`) lädt
 **erst nach Klick**. Damit werden vor der aktiven Einwilligung keine Daten an
 Google übertragen – gut für Datenschutz *und* Ladezeit.
 
-### ✅ Schriften – Sofia Pro über Adobe Fonts
-Sofia Pro kommt über das Adobe-Fonts-Kit `ycu3fcu` (`use.typekit.net`). Die
-Lizenz deckt nur diese Einbindung ab, **nicht** das Selbst-Hosten der
-WOFF2-Dateien; die wurden deshalb im November 2026 entfernt (Anlass: Anfrage
-von Font Radar im Auftrag von Mostardesign).
-- Folge: IP-Übertragung an Adobe (ggf. USA). Ist in der Datenschutzerklärung
-  genannt (Abschnitt „Schriftarten (Adobe Fonts)“).
-- Keine Schriftdateien wieder ins Repository legen.
+### ✅ Schriften – Lexend, lokal ausgeliefert (seit 04.12.2026)
+Bis November 2026 kam Sofia Pro über das Adobe-Fonts-Kit `ycu3fcu`
+(`use.typekit.net`). Die Lizenz deckte nur diese Einbindung ab, **nicht** das
+Selbst-Hosten der WOFF2-Dateien; die wurden deshalb im November 2026 entfernt
+(Anlass: Anfrage von Font Radar im Auftrag von Mostardesign).
+
+Seit **04.12.2026** nutzt die Website **Lexend** unter der **SIL Open Font
+License 1.1** (Lizenztext: `css/OFL-Lexend.txt`). Die Schrift
+(`css/lexend-var.woff2`, variabel 100–900) wird **lokal von derselben Domain**
+ausgeliefert (`css/lexend.css`); es gibt keine Verbindung zu Adobe Fonts,
+Typekit oder anderen Schrift-CDNs und damit keine IP-Übertragung an Adobe
+bzw. in die USA. Die OFL erlaubt das Selbsthosten ausdrücklich.
+- Folge: Die Datenschutzerklärung ist anzupassen – der Abschnitt
+  „Schriftarten“ nannte bisher Adobe Fonts (in `privacy-policy.html` bereits
+  auf lokal ausgelieferte Schrift umgestellt, juristisch noch zu prüfen).
+- Keine Sofia-Pro-/Typekit-Dateien wieder ins Repository legen.
 
 ### 🟠 Kontaktformular über Formspree (USA)
 `contact.html` schickt das Formular an `formspree.io` – ein US-Dienst, der die
@@ -59,7 +67,7 @@ tatsächlichen Setup passen. Sie muss **alle** eingesetzten Dienste abdecken:
 - [ ] **Formspree** (Kontaktformular) nennen.
 - [ ] **YouTube** (Showreel) nennen – ist bereits enthalten, an die gewählte
       Lösung aus Punkt 1 anpassen.
-- [x] **Schriften**: Adobe Fonts (Sofia Pro) – in der Datenschutzerklärung genannt.
+- [ ] **Schriften**: Lexend (SIL OFL 1.1), lokal ausgeliefert – Abschnitt in der Datenschutzerklärung anpassen (bisher Adobe Fonts).
 - [ ] **WhatsApp**-Link (Klick führt zu Meta/WhatsApp) nennen.
 - [ ] Betroffenenrechte, Rechtsgrundlagen (Art. 6 DSGVO), Kontakt der
       verantwortlichen Stelle.
@@ -81,7 +89,7 @@ Verträge zur Auftragsverarbeitung mit allen Dienstleistern, die
 personenbezogene Daten verarbeiten:
 - [ ] GitHub (Hosting)
 - [ ] Formspree (Formular)
-- [ ] Adobe (Fonts), Google (YouTube)
+- [ ] Google (YouTube) – Adobe Fonts entfällt seit 04.12.2026 (Lexend lokal)
 
 ## 6. AGB & Widerruf
 
