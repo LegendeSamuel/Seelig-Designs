@@ -107,6 +107,12 @@ personenbezogene Daten verarbeiten:
 
 ## 8. Hosting & Domain (Stand: 04.12.2026)
 
+> **Redesign 04.12.2026:** Der Branch `redesign` bereitet den Umzug auf
+> Cloudflare Workers mit Static Assets vor. Solange `main` live ist, gilt
+> GitHub Pages. Nach dem Launch Abschnitt 8, die Datenschutzerklärung und
+> `public/_redirects` gemeinsam prüfen. Die alte `CNAME`-Datei liegt im Branch
+> unter `legacy/CNAME`.
+
 Die Seite läuft auf **GitHub Pages** unter der eigenen Domain
 **`https://seelig-designs.eu/`** (kostenlos, mit HTTPS). Domain und Postfach
 liegen bei **IONOS** (Paket „Mail Basic 1“). Die **DNS-Zone liegt seit

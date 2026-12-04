@@ -1,0 +1,67 @@
+---
+interface Props {
+  variant: "workflow" | "chart" | "pdf" | "console";
+  index: string;
+  metric: string;
+  metricLabel: string;
+  slug: string;
+}
+
+const { variant, index, metric, metricLabel, slug } = Astro.props;
+
+const bars = [30, 42, 55, 38, 62, 48, 70, 58, 66, 74, 82, 97];
+const nodes = Array.from({ length: 15 });
+---
+
+<div
+  class={`case-cover cover--${variant}`}
+  style={`view-transition-name: project-cover-${slug}`}
+  aria-hidden="true"
+>
+  <span class="case-cover__index">{index}</span>
+  <span class="case-cover__line"></span>
+
+  {
+    variant === "workflow" && (
+      <div class="nodes">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    )
+  }
+
+  {
+    variant === "chart" && (
+      <div class="bars">
+        {bars.map((height) => (
+          <span style={`height:${height}%`}></span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    variant === "pdf" && (
+      <div class="sheets">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    )
+  }
+
+  {
+    variant === "console" && (
+      <div class="nodes">
+        {nodes.map(() => (
+          <span></span>
+        ))}
+      </div>
+    )
+  }
+
+  <span class="case-cover__metric">{metric}</span>
+  <span class="case-cover__label">{metricLabel}</span>
+</div>

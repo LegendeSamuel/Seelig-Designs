@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="404 — Samuel Seelig"
+  description="Diese Seite gibt es nicht. Zurück zur Startseite, zu den Arbeiten oder zur Fotografie."
+  noindex
+>
+  <section class="notfound">
+    <div class="shell">
+      <p class="eyebrow" style="justify-content: center;">404</p>
+      <h1>Nicht hier.</h1>
+      <p class="lead" style="margin-inline: auto;">
+        Diese Seite gibt es nicht — oder sie ist umgezogen. Der Rest der Seite
+        funktioniert.
+      </p>
+      <div class="hero-actions" style="justify-content: center; margin-top: 1.6rem;">
+        <a class="btn btn--primary" href="/">Zur Startseite</a>
+        <a class="btn btn--ghost" href="/arbeiten/">Arbeiten ansehen</a>
+        <a class="btn btn--ghost" href="/fotografie/">Fotografie</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,21 @@
+{
+  "short_name": "Samuel Seelig",
+  "name": "Samuel Seelig — Digitale Projekte, KI-Automatisierung und Fotografie",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#121212",
+  "theme_color": "#F2A007",
+  "display": "standalone",
+  "lang": "de"
+}

@@ -16,6 +16,7 @@ Aktueller Aufbau von Hosting und Domain: [RECHT-UND-HOSTING.md](RECHT-UND-HOSTIN
 | 17.11.2026 | Sofia Pro über Adobe Fonts (Kit `ycu3fcu`) statt selbst gehosteter WOFF2 | Commit `c0d6455`, Chat „Sophia Pro font licensing“ |
 | 25.11.2026 | Nameserver der Domain von IONOS zu Cloudflare umgezogen, Zone gehärtet, `pdf.seelig-designs.eu` für Seelig PDF (Cloudflare Pages) | Antigravity-Sitzung, Gedächtnis |
 | 03.12.2026 | `*.home.seelig-designs.eu` für das Home-Agent-Hub (Caddy, Wildcard-TLS per Cloudflare DNS-01) | `agent-kit/docs` |
+| 04.12.2026 | Redesign-Branch: Astro, Fallakten, Fotografie-Umzug, Cloudflare-Workers-Vorbereitung | Branch `redesign` |
 
 ## Entscheidungen
 
@@ -41,6 +42,12 @@ Aktueller Aufbau von Hosting und Domain: [RECHT-UND-HOSTING.md](RECHT-UND-HOSTIN
 - **Kontext:** Am 14.11. galt noch „Nameserver bei IONOS lassen“, damit die Mail sicher weiterläuft. Später kamen Dienste dazu, die Cloudflare brauchen (Seelig PDF auf Cloudflare Pages, Wildcard-Zertifikate per DNS-01 für das Home-Agent-Hub).
 - **Entscheidung:** Zone `seelig-designs.eu` liegt bei Cloudflare (`etienne.ns.cloudflare.com`, `liv.ns.cloudflare.com`). Die Domain selbst bleibt bei IONOS registriert.
 - **Folgen:** DNS-Änderungen an der Website jetzt im Cloudflare-Dashboard, nicht mehr bei IONOS. Die Website-Einträge zeigen weiter direkt auf GitHub Pages (Antwort-Header `Server: GitHub.com`).
+
+### Redesign als persönliche Visitenkarte (04.12.2026)
+- **Kontext:** Die Seite war ein reines Fotografie-Portfolio. Samuel arbeitet inzwischen als Werkstudent für digitale Projekte und KI-Automatisierung, macht Projektmanagement und lernt über boot.dev programmieren. Für Bewerbungen braucht er eine Seite, die diese drei Teile zusammen zeigt.
+- **Entscheidung:** Die Domain bleibt, das Studio wird zur Rolle. Die Seite erzählt „Sehen · Führen · Betreiben“, zeigt vier Fallakten und markiert jedes Projekt als **verantwortet**, **KI-gestützt** oder **Nachbau**. Der Satz „Ich bin kein Entwickler. Ich tue nicht so.“ steht sichtbar auf der Startseite.
+- **Technik:** Astro mit Content Collections (ein Fall = eine Markdown-Datei), Galerie- und GitHub-Aktivität zur Build-Zeit, Cloudflare Workers als Ziel. Die alten Seiten liegen in `legacy/`; `main` bleibt bis zum Launch unverändert.
+- **Folgen:** Neue Inhalte kosten Minuten statt Abende. Die Datenschutzerklärung nennt bereits Cloudflare; beim Launch muss der tatsächliche Host dazu passen. Die `CNAME`-Datei wird auf Cloudflare nicht mehr gebraucht und liegt im Branch unter `legacy/CNAME`.
 
 ## Stolpersteine, die schon einmal passiert sind
 - **Tippfehler in der Custom Domain (14.11.2026):** In GitHub stand `seelig-design.eu` (ohne s). Folge: „DNS check unsuccessful“ und kein HTTPS. Immer die Domain exakt prüfen.

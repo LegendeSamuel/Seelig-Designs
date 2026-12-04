@@ -1,0 +1,257 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+import profil from "../assets/profil.jpg";
+
+const timeline = [
+  {
+    year: "2019 – heute",
+    title: "Seelig Designs · Heppenheim",
+    text: "Fotografie, Printdesign und Websites für bisher fünf Kunden. Das Fotografie-Label, mit dem alles angefangen hat.",
+  },
+  {
+    year: "2020 – 2022",
+    title: "Freelance Mediendesigner und Fotograf · FuPer GbR",
+    text: "Printprodukte, Eventfotografie und -video, Bild- und Videobearbeitung.",
+  },
+  {
+    year: "2022",
+    title: "Abitur · Karl-Kübel-Schule, Bensheim",
+    text: "Note 1,8.",
+  },
+  {
+    year: "2022 – 2023",
+    title: "Studium Technische Chemie · Hochschule Darmstadt",
+    text: "Ohne Abschluss. Die Entscheidung, zu Gestaltung und Medien zu wechseln, war die richtige.",
+  },
+  {
+    year: "2023 – vsl. 2027",
+    title: "B.Sc. International Media Management · Hochschule RheinMain",
+    text: "Schwerpunkte: Projektmanagement und Methoden, Organisations- und Personalmanagement, Webtechnologien, Marketing.",
+  },
+  {
+    year: "2024 – heute",
+    title: "Werkstudent Digitale Projekte & KI-Automatisierung · Mediengewerk, Wiesbaden",
+    text: "Agentische Workflows, Ausschreibungen, Kundenwebsites, einheitliche Projektdokumentation, GitHub-Organisation.",
+  },
+  {
+    year: "2025",
+    title: "Erasmus+ · Robert Gordon University, Aberdeen",
+    text: "Digital Interaction & UX, Project Methods and Management, Studio Production.",
+  },
+  {
+    year: "2026",
+    title: "Praktikum Business Development & International Marketing · LARK AI Solutions",
+    text: "Remote aus Łódź. Go-to-Market einer KI-Sprachlernplattform, Akquise über mehrere Zeitzonen, Schnittstelle zum Entwicklungsteam.",
+  },
+  {
+    year: "2026",
+    title: "Kommandozentrale · eigenes Arbeitssystem",
+    text: "15 Projekte, mehrere Geräte, wechselnde Agenten. Ein gemeinsamer Stand statt manuellem Context Engineering.",
+  },
+];
+
+const skills = [
+  {
+    area: "KI und Automatisierung",
+    detail: "LLM-Pipelines, Prompt Engineering, KI-Agenten (Claude Code, Antigravity), RAG",
+    level: "sehr gut",
+  },
+  {
+    area: "Design und Medien",
+    detail: "Adobe InDesign, Premiere Pro, Fotografie, Video",
+    level: "sehr gut",
+  },
+  {
+    area: "Microsoft-Umfeld",
+    detail: "Power Automate, Copilot Studio, Microsoft 365, SharePoint",
+    level: "gut",
+  },
+  {
+    area: "Web",
+    detail: "HTML, CSS, WordPress, Elementor, WooCommerce",
+    level: "gut",
+  },
+  {
+    area: "Projektarbeit",
+    detail: "Projektmethoden, Daily Stand-ups, Dokumentation und Übergaben",
+    level: "gut",
+  },
+  {
+    area: "Entwicklung",
+    detail: "Python, Git, Linux, Docker",
+    level: "Grundkenntnisse",
+  },
+];
+---
+
+<BaseLayout
+  title="Über — Samuel Seelig"
+  description="Samuel Seelig: Fotograf, Projektmanager für digitale Projekte und KI-Automatisierung. Werdegang, Arbeitsweise und was ich suche."
+  image="/img/profil.jpg"
+>
+  <section class="about-hero">
+    <div class="shell about-hero-grid">
+      <div class="about-portrait">
+        <Image
+          src={profil}
+          alt="Portrait von Samuel Seelig"
+          widths={[400, 600, 800]}
+          sizes="(max-width: 900px) 80vw, 28rem"
+          format="webp"
+          loading="eager"
+        />
+      </div>
+
+      <div>
+        <p class="eyebrow">Über</p>
+        <h1>Sehen.{" "}<br />Führen.{" "}<br />Betreiben.</h1>
+        <p class="lead" style="margin-top: 1.5rem;">
+          Ich habe als Fotograf gelernt, genau hinzusehen. In Projekten
+          habe ich gelernt, Dinge zu Ende zu bringen. Jetzt lerne ich, sie
+          selbst zu bauen — nicht, um Entwickler zu werden, sondern um zu
+          verstehen, worüber ich entscheide.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href={site.cv}>CV als PDF</a>
+          <a class="btn btn--ghost" href="/kontakt/">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="callout">
+        <p>
+          <strong>Ich bin kein Entwickler. Ich tue nicht so.</strong> Ich lese
+          Code, beurteile Architektur, schreibe Anforderungen, teste Ergebnisse
+          und betreibe Systeme. Programmieren lerne ich über boot.dev — nicht,
+          um Entwickler zu werden, sondern um zu verstehen, worüber ich
+          entscheide.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Werdegang</p>
+          <h2>Wie ich hierher kam.</h2>
+        </div>
+        <p class="lead">
+          Kein gerader Weg, aber ein nachvollziehbarer: Gestaltung, dann
+          Projekte, dann Systeme. Jede Station hat die nächste möglich gemacht.
+        </p>
+      </div>
+
+      <ul class="timeline">
+        {timeline.map((entry) => (
+          <li>
+            <span class="year">{entry.year}</span>
+            <h3>{entry.title}</h3>
+            <p>{entry.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Kenntnisse</p>
+          <h2>Was ich kann.</h2>
+        </div>
+        <p class="lead">
+          Ehrliche Einschätzung statt Prozentbalken. „Sehr gut“ heißt: Ich habe
+          es wiederholt unter Realbedingungen gemacht.
+        </p>
+      </div>
+
+      <dl>
+        {skills.map((skill) => (
+          <div class="skill-row">
+            <dt>{skill.area}</dt>
+            <dd>{skill.detail}</dd>
+            <dd class="level">{skill.level}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="contact-grid" style="margin-top: 3rem;">
+        <div>
+          <h2 class="eyebrow" style="margin-bottom: 0.8rem;">Sprachen</h2>
+          <dl>
+            <div class="skill-row">
+              <dt>Deutsch</dt>
+              <dd>Muttersprache</dd>
+              <dd class="level">Muttersprache</dd>
+            </div>
+            <div class="skill-row">
+              <dt>Englisch</dt>
+              <dd>DAAD-Nachweis</dd>
+              <dd class="level">C1</dd>
+            </div>
+            <div class="skill-row">
+              <dt>Französisch</dt>
+              <dd>Schulkenntnisse</dd>
+              <dd class="level">Grundkenntnisse</dd>
+            </div>
+            <div class="skill-row">
+              <dt>Japanisch</dt>
+              <dd>Laufend</dd>
+              <dd class="level">A1</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <h2 class="eyebrow" style="margin-bottom: 0.8rem;">Engagement</h2>
+          <ul class="timeline">
+            <li>
+              <span class="year">SoSe 2025</span>
+              <h3>Fachschaftsvorsitzender IMM</h3>
+              <p>Hochschule RheinMain.</p>
+            </li>
+            <li>
+              <span class="year">SoSe 2024</span>
+              <h3>Siegerteam Projektwettbewerb Medienmarketing</h3>
+              <p>Beste Präsentation unter fünf Teams.</p>
+            </li>
+            <li>
+              <span class="year">2022 – 2023</span>
+              <h3>Betreuer Ferienspiele Heppenheim</h3>
+              <p>Verantwortung für Gruppen und Programm.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell section-head">
+      <div>
+        <p class="eyebrow">Gesucht</p>
+        <h2>Was ich suche.</h2>
+      </div>
+      <div>
+        <p class="lead">
+          Eine Werkstudentenstelle oder Abschlussarbeit im IT-Projektmanagement
+          oder in der KI-Beratung. Verfügbar ab sofort, remote dauerhaft
+          möglich. Langfristig will ich Softwareprojekte von der ersten Frage
+          bis zum Release verantworten.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/kontakt/">Rolle besprechen</a>
+          <a class="btn btn--ghost" href={site.cv}>CV als PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

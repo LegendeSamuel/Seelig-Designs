@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-12-04T10:50:20.464Z",
+  "repos": [
+    {
+      "name": "Seelig-Designs",
+      "description": "My own website",
+      "url": "https://github.com/LegendeSamuel/Seelig-Designs",
+      "language": "HTML",
+      "pushedAt": "2026-12-04T09:53:13Z",
+      "stars": 0
+    },
+    {
+      "name": "ClickConvert-OpenSource",
+      "description": "Windows 11 Explorer context-menu converter for media files, licensed under GPL-3.0-or-later.",
+      "url": "https://github.com/LegendeSamuel/ClickConvert-OpenSource",
+      "language": "Rust",
+      "pushedAt": "2026-12-04T09:45:14Z",
+      "stars": 0
+    },
+    {
+      "name": "Seelig-PDF",
+      "description": null,
+      "url": "https://github.com/LegendeSamuel/Seelig-PDF",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-04T00:10:45Z",
+      "stars": 0
+    },
+    {
+      "name": "WetterWallpaper",
+      "description": null,
+      "url": "https://github.com/LegendeSamuel/WetterWallpaper",
+      "language": "Java",
+      "pushedAt": "2026-12-03T14:35:42Z",
+      "stars": 0
+    },
+    {
+      "name": "mayflower-bu-aachen",
+      "description": null,
+      "url": "https://github.com/LegendeSamuel/mayflower-bu-aachen",
+      "language": "HTML",
+      "pushedAt": "2026-11-19T13:41:18Z",
+      "stars": 0
+    }
+  ]
+}

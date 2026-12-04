@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Badge from "./Badge.astro";
+import CaseCover from "./CaseCover.astro";
+
+interface Props {
+  entry: CollectionEntry<"projekte">;
+  index: number;
+}
+
+const { entry, index } = Astro.props;
+const { title, short, role, metric, metricLabel, badge, cover } = entry.data;
+const number = String(index).padStart(2, "0");
+const href = `/arbeiten/${entry.id}/`;
+---
+
+<a class="case-card" href={href}>
+  <CaseCover
+    variant={cover}
+    index={number}
+    metric={metric}
+    metricLabel={metricLabel}
+    slug={entry.id}
+  />
+
+  <div class="case-body">
+    <div class="case-topline">
+      <span class="case-kicker">{role}</span>
+      <Badge type={badge} />
+    </div>
+
+    <h3
+      class="case-title"
+      style={`view-transition-name: project-title-${entry.id}`}
+    >
+      {title}
+    </h3>
+
+    <p class="case-short">{short}</p>
+
+    <div class="case-foot">
+      <span>Fallakte öffnen</span>
+      <span class="case-arrow" aria-hidden="true">→</span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,423 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { badgeLabels, site } from "../data/site";
+import { lab } from "../data/lab";
+import profil from "../assets/profil.jpg";
+
+const projekte = (await getCollection("projekte")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = projekte.filter((entry) => entry.data.featured).slice(0, 4);
+const labPreview = lab.slice(0, 3);
+
+const photoStrip = [
+  {
+    src: "/img/featured/IMG_2419.jpg",
+    alt: "Hochzeitsfotografie von Samuel Seelig",
+    caption: "Hochzeit · Reportage",
+  },
+  {
+    src: "/img/featured/pexels-samuel-seelig-5998373-28406260.jpg",
+    alt: "Sonnenuntergang über dem Meer",
+    caption: "Landschaft · Licht",
+  },
+  {
+    src: "/img/featured/SS---5-Stars-15.webp",
+    alt: "Stilisiertes Portrait mit violettem Licht",
+    caption: "Stylized · Portrait",
+  },
+  {
+    src: "/img/featured/IMG_1508.webp",
+    alt: "Berglandschaft mit Nadelbäumen",
+    caption: "Landschaft · Natur",
+  },
+  {
+    src: "/img/featured/IMG_9296.jpg",
+    alt: "Street-Fotografie in Japan",
+    caption: "Street · Japan",
+  },
+  {
+    src: "/img/featured/pexels-samuel-seelig-5998373-28358769.jpg",
+    alt: "Architekturfotografie",
+    caption: "Architektur · Form",
+  },
+  {
+    src: "/img/featured/IMG_1401.webp",
+    alt: "Portraitfotografie",
+    caption: "Portrait · Nähe",
+  },
+  {
+    src: "/img/featured/pexels-samuel-seelig-5998373-28898050.jpg",
+    alt: "Landschaftsaufnahme",
+    caption: "Landschaft · Weite",
+  },
+];
+---
+
+<BaseLayout
+  title={site.title}
+  description={site.description}
+  image="/img/featured/pexels-samuel-seelig-5998373-28406260.jpg"
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Samuel Seelig — Digitale Projekte · KI-Automatisierung · Betrieb</p>
+        <h1 class="hero-title" id="hero-title">
+          <span>Vom Bild</span>{" "}
+          <span>zum System.</span>
+        </h1>
+        <p class="hero-lead">
+          Fotografie, Projektmanagement und KI-Automatisierung. Ich sorge dafür,
+          dass digitale Projekte entstehen, laufen und übergeben werden — den
+          Code schreiben andere, Menschen oder Agenten.
+        </p>
+        <p class="hero-target">
+          Ich suche eine Werkstudentenstelle oder Abschlussarbeit im
+          IT-Projektmanagement oder in der KI-Beratung.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/arbeiten/">Arbeiten ansehen</a>
+          <a class="btn btn--ghost" href={site.cv}>CV als PDF</a>
+        </div>
+
+        <dl class="status">
+          <div>
+            <dt>Standort</dt>
+            <dd>{site.location} · remote möglich</dd>
+          </div>
+          <div>
+            <dt>Verfügbar</dt>
+            <dd>{site.availability}</dd>
+          </div>
+          <div>
+            <dt>Englisch</dt>
+            <dd>C1 · DAAD-Nachweis</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Werkstudent · Mediengewerk</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          <Image
+            src={profil}
+            alt="Portrait von Samuel Seelig"
+            widths={[320, 480, 640]}
+            sizes="(max-width: 900px) 80vw, 31rem"
+            format="webp"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="portrait-caption">
+          <span>Samuel Seelig</span>
+          <span>Heppenheim, 2026</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="profile-strip" aria-label="Kurzprofil">
+    <dl class="shell profile-grid">
+      <div class="profile-item">
+        <dt>Rolle</dt>
+        <dd>Digitale Projekte, KI-Automatisierung, Betrieb</dd>
+      </div>
+      <div class="profile-item">
+        <dt>Schwerpunkte</dt>
+        <dd>Anforderungen, Lieferung, Dokumentation, Qualität</dd>
+      </div>
+      <div class="profile-item">
+        <dt>Standort</dt>
+        <dd>Heppenheim · remote möglich</dd>
+      </div>
+      <div class="profile-item">
+        <dt>Verfügbar</dt>
+        <dd>ab sofort</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section statement">
+    <div class="shell statement-grid">
+      <div>
+        <p class="eyebrow">Haltung</p>
+        <h2 class="statement-title">
+          Ich bin kein Entwickler.<br />
+          <em>Ich tue nicht so.</em>
+        </h2>
+      </div>
+      <div class="statement-body">
+        <p>
+          Ich lese Code, beurteile Architektur, schreibe Anforderungen, teste
+          Ergebnisse und betreibe Systeme. Programmieren lerne ich über
+          boot.dev — nicht, um Entwickler zu werden, sondern um zu verstehen,
+          worüber ich entscheide.
+        </p>
+        <p>
+          Meine Arbeit ist die Lücke zwischen Idee und Lieferung: klären,
+          schneiden, priorisieren, prüfen, übergeben. Dafür brauche ich kein
+          Ego im Code. Ich brauche ein klares Bild davon, was am Ende
+          funktionieren muss.
+        </p>
+        <div class="statement-note">
+          <span class="mono">boot.dev · Backend Developer Path</span>
+          <span class="mono">20 % · laufend</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="arbeiten">
+    <div class="shell">
+      <SectionHead
+        label="01 — Arbeiten"
+        title="Vier Fälle."
+        lead="Kein Screenshot-Portfolio, sondern Entscheidungen, Rollen und Ergebnisse. Jeder Fall sagt, was ich verantwortet habe — und was nicht."
+      />
+
+      <div class="case-grid">
+        {featured.map((entry, index) => (
+          <ProjectCard entry={entry} index={index + 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="arbeitsweise">
+    <div class="shell">
+      <SectionHead
+        label="02 — Arbeitsweise"
+        title="So arbeite ich."
+        lead="Vier Artefakte statt vier Adjektive. Sie zeigen, wie ich Projekte kläre, schneide, priorisiere und prüfe."
+      />
+
+      <div class="artifact-grid">
+        <article class="artifact reveal">
+          <div class="artifact-head">
+            <span class="artifact-label">01 / Klären</span>
+            <span class="mono">Zustand</span>
+          </div>
+          <div class="artifact-visual">
+            <pre class="code-snippet"><span class="c"># ACTIVE_STATE.md</span>
+<span class="k">goal</span>      Website-Redesign
+<span class="k">next</span>      Fallakten schreiben
+<span class="k">dead_end</span>  Animation ohne Geschichte
+<span class="k">status</span>    in Arbeit</pre>
+          </div>
+          <div class="artifact-copy">
+            <h3>Ein Zustand, kein Kontextverlust</h3>
+            <p>
+              Ziel, nächster Schritt und Sackgassen stehen an einem Ort. Jeder
+              Mensch und jeder Agent kann übernehmen, ohne dass ich neu
+              erklären muss.
+            </p>
+          </div>
+        </article>
+
+        <article class="artifact reveal">
+          <div class="artifact-head">
+            <span class="artifact-label">02 / Schneiden</span>
+            <span class="mono">GO / NO-GO</span>
+          </div>
+          <div class="artifact-visual">
+            <div class="checklist">
+              <div class="check-row">
+                <span class="mark">✓</span>
+                <span>Frist und Form geprüft</span>
+                <span class="state">go</span>
+              </div>
+              <div class="check-row">
+                <span class="mark">✓</span>
+                <span>Unterlagen vollständig</span>
+                <span class="state">go</span>
+              </div>
+              <div class="check-row">
+                <span class="mark">✓</span>
+                <span>Eignung belegt</span>
+                <span class="state">go</span>
+              </div>
+              <div class="check-row">
+                <span class="mark">×</span>
+                <span>Kapazität nicht gedeckt</span>
+                <span class="state">no-go</span>
+              </div>
+            </div>
+          </div>
+          <div class="artifact-copy">
+            <h3>GO/NO-GO vor dem Angebot</h3>
+            <p>
+              Fünf Vergaben geprüft, drei vollständige Angebotspakete. Die
+              Entscheidung fällt vor der Arbeit, nicht danach.
+            </p>
+          </div>
+        </article>
+
+        <article class="artifact reveal">
+          <div class="artifact-head">
+            <span class="artifact-label">03 / Priorisieren</span>
+            <span class="mono">Roadmap</span>
+          </div>
+          <div class="artifact-visual">
+            <div class="roadmap">
+              <div class="roadmap-row">
+                <span>01</span>
+                <div class="roadmap-bar"><span></span></div>
+                <span class="roadmap-label">Phase 1</span>
+              </div>
+              <div class="roadmap-row">
+                <span>02</span>
+                <div class="roadmap-bar"><span></span></div>
+                <span class="roadmap-label">Phase 2</span>
+              </div>
+              <div class="roadmap-row">
+                <span>03</span>
+                <div class="roadmap-bar"><span></span></div>
+                <span class="roadmap-label">Phase 3</span>
+              </div>
+              <div class="roadmap-row">
+                <span>04</span>
+                <div class="roadmap-bar"><span></span></div>
+                <span class="roadmap-label">Phase 4</span>
+              </div>
+              <div class="roadmap-row">
+                <span>05</span>
+                <div class="roadmap-bar"><span></span></div>
+                <span class="roadmap-label">Phase 5</span>
+              </div>
+            </div>
+          </div>
+          <div class="artifact-copy">
+            <h3>Roadmap statt Feature-Wunsch</h3>
+            <p>
+              97 von 100 Fragen ohne Antwort. Die Roadmap beginnt bei den
+              Fragen, nicht beim Modell.
+            </p>
+          </div>
+        </article>
+
+        <article class="artifact reveal">
+          <div class="artifact-head">
+            <span class="artifact-label">04 / Prüfen</span>
+            <span class="mono">Test Report</span>
+          </div>
+          <div class="artifact-visual">
+            <div class="test-report">
+              <div class="test-line">
+                <span>Wörter geprüft</span>
+                <strong>550.000</strong>
+              </div>
+              <div class="test-line">
+                <span>Regressionstests</span>
+                <strong>80+</strong>
+              </div>
+              <div class="test-line">
+                <span>Fehlalarme</span>
+                <strong>reduziert</strong>
+              </div>
+              <div class="test-line">
+                <span>Status</span>
+                <strong>bestanden</strong>
+              </div>
+            </div>
+          </div>
+          <div class="artifact-copy">
+            <h3>Tests statt Vertrauen</h3>
+            <p>
+              Über 80 Regressionstests auf 550.000 Wörtern. Ein Ergebnis ist
+              erst gut, wenn es geprüft ist.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sehen">
+    <div class="shell">
+      <SectionHead
+        label="03 — Sehen"
+        title="Sehen."
+        lead="Fotografie ist mein Handwerk. Sie schärft den Blick für das, was ein Produkt trägt — und für das, was nur dekoriert."
+      />
+
+      <div class="photo-strip" tabindex="0" aria-label="Fotografien von Samuel Seelig">
+        {photoStrip.map((photo) => (
+          <figure>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width="800"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="strip-foot">
+        <span class="mono">Seelig Designs · Fotografie</span>
+        <a class="btn btn--ghost btn--small" href="/fotografie/">Zur Fotografie</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lab">
+    <div class="shell">
+      <SectionHead
+        label="04 — Lab"
+        title="Lernen und betreiben."
+        lead="Was gerade läuft: Lernprojekte, eigene Werkzeuge und der Server im Keller. Mit ehrlichem Label — verantwortet, KI-gestützt oder Nachbau."
+      />
+
+      <div class="lab-grid">
+        {labPreview.map((item) => (
+          <a class="lab-card" href={item.href ?? "/lab/"}>
+            <span class={`badge badge--${item.badge}`}>{badgeLabels[item.badge]}</span>
+            <h3>{item.title}</h3>
+            <p>{item.short}</p>
+            <div class="lab-facts">
+              {item.facts.map((fact) => <span>{fact}</span>)}
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="strip-foot">
+        <span class="mono">boot.dev · Backend Developer Path · 20 %</span>
+        <a class="btn btn--ghost btn--small" href="/lab/">Alles im Lab</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell section-head">
+      <div>
+        <p class="eyebrow">05 — Kontakt</p>
+        <h2>Der nächste Schritt.</h2>
+      </div>
+      <div>
+        <p class="lead">
+          Für Teams: Rolle, Projekt oder Abschlussarbeit. Für Fotografie:
+          Portrait, Hochzeit oder Event. Beides beginnt mit einer Nachricht.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/kontakt/">Nachricht senden</a>
+          <a class="btn btn--ghost" href={site.cv}>CV ansehen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

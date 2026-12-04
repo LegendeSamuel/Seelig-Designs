@@ -1,0 +1,11 @@
+---
+import { badgeLabels, type Badge } from "../data/site";
+
+interface Props {
+  type: Badge;
+}
+
+const { type } = Astro.props;
+---
+
+<span class={`badge badge--${type}`}>{badgeLabels[type]}</span>

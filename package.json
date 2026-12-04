@@ -1,19 +1,24 @@
 {
   "name": "seelig-designs",
-  "version": "0.0.1",
-  "description": "Website von Seelig Designs – Fotografie von Samuel Seelig",
+  "version": "1.0.0",
+  "description": "Samuel Seelig — Digitale Projekte, KI-Automatisierung und Fotografie",
   "private": true,
-  "keywords": [
-    "fotografie",
-    "portfolio"
-  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "license": "UNLICENSED",
   "author": "Samuel Seelig",
   "scripts": {
-    "images": "node scripts/convert-images.mjs",
-    "gallery": "node scripts/build-gallery.mjs"
+    "dev": "astro dev",
+    "build": "npm run gallery && npm run activity && astro build",
+    "preview": "astro preview",
+    "gallery": "node scripts/build-gallery.mjs",
+    "activity": "node scripts/fetch-activity.mjs"
   },
-  "devDependencies": {
-    "sharp": "^0.33.5"
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.1",
+    "sharp": "^0.35.6"
   }
 }

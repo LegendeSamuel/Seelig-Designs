@@ -1,0 +1,131 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseCover from "../../components/CaseCover.astro";
+import Badge from "../../components/Badge.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("projekte");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const {
+  title,
+  short,
+  role,
+  period,
+  status,
+  stack,
+  badge,
+  cover,
+  metric,
+  metricLabel,
+  limit,
+  link,
+  linkLabel,
+} = entry.data;
+
+const all = (await getCollection("projekte")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const index = all.findIndex((item) => item.id === entry.id);
+const next = all[(index + 1) % all.length];
+const number = String(index + 1).padStart(2, "0");
+---
+
+<BaseLayout
+  title={`${title} — Samuel Seelig`}
+  description={short}
+  image="/img/featured/pexels-samuel-seelig-5998373-28406260.jpg"
+>
+  <article class="case-page">
+    <div class="shell">
+      <div class="case-hero-grid">
+        <div>
+          <p class="eyebrow">Fallakte {number} — {period}</p>
+          <h1
+            class="case-page__title"
+            style={`view-transition-name: project-title-${entry.id}`}
+          >
+            {title}
+          </h1>
+          <p class="case-page__short">{short}</p>
+        </div>
+
+        <dl class="case-meta-list">
+          <div>
+            <dt>Rolle</dt>
+            <dd>{role}</dd>
+          </div>
+          <div>
+            <dt>Zeitraum</dt>
+            <dd>{period}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{status}</dd>
+          </div>
+          <div>
+            <dt>Beitrag</dt>
+            <dd><Badge type={badge} /></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="case-page__cover">
+        <CaseCover
+          variant={cover}
+          index={number}
+          metric={metric}
+          metricLabel={metricLabel}
+          slug={entry.id}
+        />
+      </div>
+    </div>
+
+    <div class="shell case-body-grid">
+      <aside class="case-aside">
+        <h2>Stack</h2>
+        <ul class="stack-list">
+          {stack.map((item) => <li>{item}</li>)}
+        </ul>
+
+        {
+          link && (
+            <p style="margin-top: 1.2rem;">
+              <a class="btn btn--ghost btn--small" href={link} target="_blank" rel="noopener">
+                {linkLabel ?? "Live ansehen"}
+              </a>
+            </p>
+          )
+        }
+
+        <p style="margin-top: 1.5rem;">
+          <a class="btn btn--ghost btn--small" href="/arbeiten/">Alle Fälle</a>
+        </p>
+      </aside>
+
+      <div class="prose">
+        <Content />
+
+        <div class="honesty">
+          <h2>Was ich nicht behaupte</h2>
+          <p>{limit}</p>
+        </div>
+
+        <div class="case-next">
+          <span class="mono">Nächster Fall</span>
+          <a href={`/arbeiten/${next.id}/`}>
+            {next.data.title} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,179 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  title="Kontakt — Samuel Seelig"
+  description="Kontakt zu Samuel Seelig: für Rollen und Projekte im IT-Projektmanagement und in der KI-Beratung, für Fotografie und Kooperationen."
+>
+  <section class="contact-hero">
+    <div class="shell">
+      <p class="eyebrow">Kontakt</p>
+      <h1>Lass uns reden.</h1>
+      <p class="lead" style="margin-top: 1.5rem;">
+        Für Teams: Rolle, Projekt oder Abschlussarbeit. Für Fotografie:
+        Portrait, Hochzeit oder Event. Beides beginnt mit einer Nachricht — und
+        ich antworte in der Regel innerhalb von zwei Werktagen.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell contact-grid">
+      <div>
+        <div class="contact-panel">
+          <h2>Für Teams</h2>
+          <p>
+            Werkstudentenstelle, Abschlussarbeit oder Projekt im
+            IT-Projektmanagement, in der KI-Automatisierung oder im Betrieb.
+            Schreib mir, worum es geht, und ich sage dir ehrlich, ob ich passe.
+          </p>
+          <ul class="contact-list">
+            <li>
+              <a href={`mailto:${site.email}?subject=Anfrage%20über%20seelig-designs.eu`}>
+                <span class="label">E-Mail</span>
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.github} target="_blank" rel="noopener">
+                <span class="label">GitHub</span>
+                github.com/LegendeSamuel
+              </a>
+            </li>
+            <li>
+              <a href={site.cv}>
+                <span class="label">CV</span>
+                Als PDF herunterladen
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-panel" style="margin-top: 1rem;">
+          <h2>Fotografie</h2>
+          <p>
+            Portrait, Hochzeit, Event oder eine Geschichte, die noch kein Wort
+            hat. Seelig Designs ist mein Fotografie-Label — die Bilder auf
+            dieser Seite sind meine Arbeit.
+          </p>
+          <ul class="contact-list">
+            <li>
+              <a href={`mailto:${site.email}?subject=Fotoanfrage%20über%20seelig-designs.eu`}>
+                <span class="label">E-Mail</span>
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.phoneHref}>
+                <span class="label">Telefon</span>
+                {site.phone}
+              </a>
+            </li>
+            <li>
+              <a href={site.whatsapp} target="_blank" rel="noopener">
+                <span class="label">WhatsApp</span>
+                Auf WhatsApp schreiben
+              </a>
+            </li>
+            <li>
+              <a href={site.instagram} target="_blank" rel="noopener">
+                <span class="label">Instagram</span>
+                @samuel.seelig
+              </a>
+            </li>
+            <li>
+              <a href={site.pexels} target="_blank" rel="noopener">
+                <span class="label">Pexels</span>
+                Portfolio ansehen
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <h2>Nachricht senden</h2>
+        <form
+          action="https://formspree.io/f/xvzgllnv"
+          method="POST"
+          class="contact-form"
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value="Anfrage über seelig-designs.eu"
+          />
+
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Dein Name"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="email">E-Mail *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="du@beispiel.de"
+                autocomplete="email"
+                inputmode="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="topic">Anlass</label>
+            <select id="topic" name="anlass">
+              <option value="team">Rolle oder Abschlussarbeit</option>
+              <option value="projekt">Projekt oder Zusammenarbeit</option>
+              <option value="fotografie">Fotografie</option>
+              <option value="sonstiges">Sonstiges</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Nachricht *</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Worum geht es?"
+              required
+            ></textarea>
+          </div>
+
+          <button class="btn btn--primary" type="submit">
+            Nachricht senden
+          </button>
+
+          <p class="form-note">
+            Mit dem Absenden werden deine Angaben über Formspree verarbeitet.
+            Details in der <a href="/datenschutz/">Datenschutzerklärung</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const topic = params.get("anlass");
+  const select = document.getElementById("topic");
+
+  if (select instanceof HTMLSelectElement && topic) {
+    const match = [...select.options].find((option) => option.value === topic);
+    if (match) select.value = topic;
+  }
+</script>

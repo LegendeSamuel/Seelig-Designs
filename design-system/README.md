@@ -3,6 +3,8 @@
 Export des Design Systems „Seelig Designs“ aus Claude (Stand der Extraktion: 2026-09-29, Commit `258e763`).
 Dieser Ordner ist die Referenz für Farben, Schrift, Abstände und Komponenten der Website. Agents und Menschen lesen hier nach, bevor sie UI bauen oder ändern.
 
+> **Redesign 2026:** Das Website-CSS liegt in `src/styles/global.css`, die alten Seiten in `legacy/`. `tokens.json` bleibt die Quelle der Tokens; die Werte gelten unverändert.
+
 ## Inhalt
 
 | Datei | Zweck |
@@ -27,7 +29,7 @@ Logos, Icons und Fotos liegen nicht doppelt hier, sondern an ihrem Platz im Repo
 ## Regeln für Änderungen
 
 - Neue Farben, Abstände oder Radien zuerst in `tokens.json` eintragen, dann `tokens.css` daraus ableiten. Keine Hex-Werte direkt in Komponenten.
-- `css/style.css` der Website ist der Ursprung dieser Werte. Weichen beide voneinander ab, gilt bis zur Klärung die Website.
+- `src/styles/global.css` der Website ist der Ursprung dieser Werte. Weichen beide voneinander ab, gilt bis zur Klärung die Website.
 - Das Design System in Claude wird nicht automatisch aktualisiert. Änderungen hier müssen dort nachgezogen werden (oder umgekehrt erneut exportiert).
 
 ---

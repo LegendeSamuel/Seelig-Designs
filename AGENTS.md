@@ -3,11 +3,25 @@
 ## Design
 Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/README.md` lesen.
 - Farben, Abstände, Radien, Schatten nur über die Variablen aus `design-system/tokens.css` (Quelle: `design-system/tokens.json`).
-- Komponenten-Klassen und Verhalten: `design-system/components/<Name>/README.md` und `components/bundle.css`.
-- Texte auf Deutsch, Du-Form, ohne Emoji. Details im Abschnitt „Content fundamentals“ des Design-System-README.
+- Das Website-CSS liegt seit dem Redesign in `src/styles/global.css`; die Tokens bleiben die Quelle.
+- Amber ist der einzige Akzent. Keine zweite Signalfarbe.
 - Sofia Pro nur über Adobe Fonts (`use.typekit.net/ycu3fcu.css`) einbinden, nie Schriftdateien ins Repo legen (Lizenz).
+- Zweite Stimme ist System-Monospace für Labels, Metadaten und Logbuch. Kein zusätzlicher Webfont.
+- Texte auf Deutsch, Du-Form, ohne Emoji. Details im Abschnitt „Content fundamentals“ des Design-System-README.
+- Motion: native CSS Scroll-Driven Animations und View Transitions, immer mit `prefers-reduced-motion`. Keine Animation ohne erzählerische Aufgabe.
+
+## Inhalt und Ehrlichkeit
+- Ein Fall = eine Datei in `src/content/projekte/<slug>.md`; Schema in `src/content.config.ts`.
+- Jede Fallkarte trägt ein Badge: `verantwortet`, `ki` oder `nachbau`. Keine Karte ohne ehrliche Zuordnung.
+- Keine Code-Autorenschaft behaupten, die nicht stimmt. Rollen, KI-Anteil und Grenzen stehen in `limit`.
+- Forks und Nachbauten nur als Lernprojekt, nie als eigene Arbeit.
+- Galerie: `npm run gallery`; Aktivität: `npm run activity`. Der Build ruft beides auf.
+- Der CV liegt in `public/cv/Samuel-Seelig-Lebenslauf.pdf`.
 
 ## Betrieb und Doku
-- Hosting: GitHub Pages aus `main`, Root-Ordner, kein Build. Die Datei `CNAME` (`seelig-designs.eu`) nicht löschen.
-- DNS liegt bei Cloudflare, Domain und Mail bei IONOS. Aufbau: [`docs/RECHT-UND-HOSTING.md`](docs/RECHT-UND-HOSTING.md), Abschnitt 8.
-- Was bisher passiert ist und warum: [`docs/PROJEKTVERLAUF.md`](docs/PROJEKTVERLAUF.md).
+- Astro 7, statischer Build nach `dist/`. `npm run build`, `npm run preview`.
+- Hosting-Ziel: Cloudflare Workers mit Static Assets (`wrangler.jsonc`), Preview zuerst auf einer Testadresse.
+- Alte URLs werden über `public/_redirects` umgeleitet. `public/_headers` setzt Security- und Cache-Header.
+- `legacy/` ist Archiv und wird nicht deployed. Die alte `CNAME`-Datei liegt dort.
+- Die Datenschutzerklärung nennt Cloudflare. Beim Wechsel des Hosts Text und Betrieb gemeinsam aktualisieren.
+- Was bisher passiert ist und warum: [`docs/PROJEKTVERLAUF.md`](docs/PROJEKTVERLAUF.md). Hosting und Domain: [`docs/RECHT-UND-HOSTING.md`](docs/RECHT-UND-HOSTING.md).

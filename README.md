@@ -1,90 +1,143 @@
-# Seelig Designs
+# Samuel Seelig — seelig-designs.eu
 
-Website von **Seelig Designs**, dem Fotografie-Studio von Samuel Seelig.
-Portraits, Hochzeiten, Events, Street, Landschaft und mehr.
+Persönliche Visitenkarte von Samuel Seelig: Projektmanagement, KI-Automatisierung, Betrieb und Fotografie. Die Seite erzählt drei Kapitel — **Sehen · Führen · Betreiben** — und zeigt in Fallakten, was verantwortet wurde und was nicht.
 
-> *Wäre es einfach, wäre es langweilig.*
+- **Live (aktuell):** https://seelig-designs.eu/
+- **Redesign:** Branch `redesign`, noch nicht auf `main`.
 
-**Live:** https://seelig-designs.eu/
+## Stack
 
-## Überblick
-
-Statische Website aus reinem HTML, CSS und JavaScript, ohne Framework. Gehostet über GitHub Pages direkt aus diesem Repository.
-
-| Seite | Datei |
-|---|---|
-| Startseite mit Hero-Video, Highlights, Showreel, Testimonials | `index.html` |
-| Galerie mit Kategorie-Filter und Lightbox | `gallery.html` |
-| Über mich | `about.html` |
-| Kontakt (Formular über Formspree) | `contact.html` |
-| Impressum, Datenschutz, 404 | `imprint.html`, `privacy-policy.html`, `404.html` |
-
-Funktionen:
-
-- **Zweisprachig (DE/EN):** Texte über `data-i18n`-Attribute, Wörterbuch in `js/i18n.js`. Die gewählte Sprache wird im `localStorage` gemerkt, Standard ist Deutsch.
-- **Galerie aus Ordnern:** Jeder Unterordner in `img/gallery/` ist eine Kategorie. Ein Skript schreibt Filter und Bildraster in `gallery.html`.
-- **Liquid-Glass-Oberflächen** für Header, Mobilmenü und Cookie-Banner (SVG-Displacement-Filter in `js/app.js`).
-- **Datenschutzfreundlich:** YouTube-Showreel lädt erst nach Klick über `youtube-nocookie.com`.
-- **SEO:** Open-Graph-Tags, JSON-LD (`ProfessionalService`), `sitemap.xml`, `robots.txt`.
+- **Astro 7** als statischer Site-Generator, kein Framework im Browser.
+- **Content Collections**: ein Projekt = eine Markdown-Datei.
+- **CSS** aus dem bestehenden Design-System (`design-system/tokens.css`), Sofia Pro über Adobe Fonts.
+- **Bilder**: Fotografie aus `public/img/gallery`, Hero und Portrait über `astro:assets`.
+- **Daten zur Build-Zeit**: Galerie-Manifest und öffentliche GitHub-Aktivität.
+- **Hosting-Ziel**: Cloudflare Workers mit Static Assets (`wrangler.jsonc`).
 
 ## Projektstruktur
 
 ```
-├── index.html, gallery.html, about.html, …   Seiten
-├── css/style.css                              Styles der Website
-├── js/
-│   ├── app.js                                 Navigation, Glas-Effekt, Cookie-Banner, Video-Facade
-│   ├── gallery.js                             Filter und Lightbox der Galerie
-│   └── i18n.js                                Übersetzungen DE/EN
-├── img/
-│   ├── gallery/<Kategorie>/                   Galerie-Bilder (JPG + WebP)
-│   └── featured/                              Highlights der Startseite
-├── icons/                                     Logo und Kontakt-Icons
-├── design-system/                             Tokens, Komponenten, Markenleitfaden
-├── scripts/                                   Galerie- und Bild-Skripte (Node)
-└── docs/RECHT-UND-HOSTING.md                  To-do-Liste Recht, Datenschutz, Hosting
+src/
+├── assets/profil.jpg                  Portrait für Hero und Über
+├── components/                        Header, Footer, Fallkarten, Badges …
+├── content/projekte/*.md              Eine Datei pro Fall
+├── content.config.ts                  Schema der Fallakten
+├── data/
+│   ├── site.ts                        Name, Kontakt, Navigation, CV
+│   ├── lab.ts                         Lab-Karten
+│   ├── gallery.json                   generiert von npm run gallery
+│   └── activity.json                 generiert von npm run activity
+├── layouts/BaseLayout.astro
+├── pages/                             /, /arbeiten, /fotografie, /lab, /ueber, /kontakt, Recht
+└── styles/global.css                  Layout und Komponenten
+public/
+├── cv/                                CV als PDF
+├── img/                               Fotografie, Logos
+├── _headers                           Security- und Cache-Header
+├── _redirects                         alte URLs auf neue Struktur
+└── robots.txt
+legacy/                                Alte Seite als Archiv, wird nicht deployed
+design-system/                         Tokens und Markenleitfaden (Referenz)
 ```
 
 ## Lokal starten
 
-Die Seite ist statisch und braucht keinen Build. Zum Ansehen reicht ein beliebiger lokaler Server im Projektordner, zum Beispiel:
-
 ```bash
-npx serve .
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # Galerie + Aktivität + Astro-Build nach dist/
+npm run preview    # gebaute Seite ansehen
 ```
 
-Für die Galerie- und Bild-Skripte einmalig `npm install` ausführen (installiert `sharp`).
+Der Build führt automatisch `npm run gallery` und `npm run activity` aus. Beide Skripte sind idempotent und dürfen jederzeit einzeln laufen.
 
-## Galerie pflegen
+## Inhalte pflegen
 
-```bash
-# Bild in den passenden Ordner unter img/gallery/ legen, dann:
-npm run images     # WebP-Varianten erzeugen (optional --avif, --force)
-npm run gallery    # Filter und Bildraster in gallery.html neu schreiben
+### Neuen Fall anlegen
+
+1. Datei `src/content/projekte/<slug>.md` anlegen.
+2. Frontmatter ausfüllen:
+
+```yaml
+---
+title: "Titel des Falls"
+short: "Ein Satz, worum es geht."
+role: "Was du verantwortet hast"
+period: "2026"
+year: 2026
+metric: "15"
+metricLabel: "Projekte in einem gemeinsamen Stand"
+badge: "verantwortet"        # verantwortet | ki | nachbau
+status: "laufend"
+stack: ["Docker", "Git"]
+order: 5
+featured: false
+cover: "console"             # workflow | chart | pdf | console
+limit: "Was du nicht behauptest."
+link: "https://…"            # optional
+linkLabel: "Live ansehen"    # optional
+---
 ```
 
-Reihenfolge und englische Kategorienamen stehen oben in `scripts/build-gallery.mjs` (`CONFIG`). Details in [`scripts/README.md`](scripts/README.md).
+3. Im Body die Abschnitte `## Ausgangslage`, `## Meine Rolle`, `## Die Entscheidung`, `## Ergebnis` schreiben.
+4. `featured: true` und `order` steuern die Startseite.
 
-## Design System
+Die Detailseite und die Karte entstehen automatisch. Das Badge ist Pflicht: **verantwortet**, **KI-gestützt** oder **Nachbau**. Keine Karte ohne ehrliche Zuordnung.
 
-Farben, Schrift, Abstände und Komponenten sind in [`design-system/`](design-system/README.md) dokumentiert:
+### Fotografie
 
-- `tokens.json` ist die Quelle aller Tokens, `tokens.css` die CSS-Variante.
-- Pro Komponente gibt es eine `README.md` und eine `preview.html`.
-- Markenfarbe ist Amber `#f2a007` auf fast schwarzem Grund `#121212`. Schrift ist Sofia Pro, leicht und groß gesetzt.
+- Bilder in `public/img/gallery/<Kategorie>/` legen, WebP bevorzugt.
+- `npm run gallery` erzeugt `src/data/gallery.json` mit Maßen und Alt-Texten.
+- Kategorien und Reihenfolge stehen in `scripts/build-gallery.mjs`.
+- Der Build ruft das Skript automatisch auf.
 
-Texte auf der Website: Deutsch zuerst, Du-Form, ohne Emoji. Hinweise für Coding-Agents stehen in [`AGENTS.md`](AGENTS.md).
+### Logbuch
 
-## Deployment
+`npm run activity` liest die öffentlichen Repositories von `LegendeSamuel` und schreibt die letzten sechs nach `src/data/activity.json`. Der Build ruft das Skript auf; schlägt die API fehl, bleibt der letzte Stand.
 
-GitHub Pages veröffentlicht den Stand von `main` direkt aus dem Repository-Root. Ein Build-Schritt ist dafür nicht nötig: Änderungen committen und pushen genügt.
+### CV
+
+`public/cv/Samuel-Seelig-Lebenslauf.pdf` ersetzen. Der Header-Button und alle CV-Links zeigen auf diese Datei.
+
+## Design
+
+- Farben, Abstände, Radien und Schatten nur über `design-system/tokens.css` (Quelle: `tokens.json`).
+- Amber `#f2a007` ist der einzige Akzent. Keine zweite Signalfarbe.
+- Sofia Pro ausschließlich über Adobe Fonts (`use.typekit.net/ycu3fcu.css`), nie als Datei ins Repo.
+- Zweite Stimme: System-Monospace für Labels, Metadaten und Logbuch — kein zusätzlicher Webfont.
+- Texte auf Deutsch, Du-Form, ohne Emoji. Details im Abschnitt „Content fundamentals“ in `design-system/README.md`.
+
+## Deployment (Cloudflare Workers)
+
+```bash
+npm run build
+npx wrangler deploy
+```
+
+- `wrangler.jsonc` verweist auf `./dist`; ein Adapter ist für die statische Seite nicht nötig.
+- `public/_redirects` leitet die alten `.html`-Adressen auf die neuen Pfade um.
+- `public/_headers` setzt Security-Header und lange Cache-Zeiten für Bilder.
+- Die CSP erlaubt derzeit `'unsafe-inline'` für die kleinen Inline-Skripte (Menü, Galerie). Bei Gelegenheit per Hash oder Nonce verschärfen.
+- Preview zuerst auf einer `*.workers.dev`- oder `next.seelig-designs.eu`-Adresse testen, dann Apex und `www` umschalten.
+- **Wichtig:** Solange die Seite auf GitHub Pages läuft, gilt dort weiter die alte `main`-Version. Die Datenschutzerklärung nennt bereits Cloudflare; beim Launch muss der tatsächliche Host dazu passen.
+
+## Vor dem Launch
+
+- [ ] Cloudflare-Worker anlegen, Domain verbinden, Preview prüfen.
+- [ ] Rollen und KI-Anteil in den vier Fallakten gegen die Realität prüfen.
+- [ ] Datenschutzerklärung mit dem tatsächlichen Host abgleichen.
+- [ ] `public/cv` durch den finalen Lebenslauf ersetzen.
+- [ ] Lighthouse auf Mobil prüfen (LCP, CLS, Kontrast).
+- [ ] Optional: geschwärzte Screenshots der Artefakte statt der Textkarten.
+- [ ] Optional: englische Fassung.
 
 ## Rechtliches
 
-© Samuel Seelig. Alle Rechte vorbehalten. Das Repository ist öffentlich einsehbar, aber nicht frei lizenziert: Fotos, Videos, Logos, Texte, Design System und Code dürfen ohne Zustimmung nicht weiterverwendet werden. Details und Hinweise zu Bestandteilen Dritter (Sofia Pro, HTML5 Boilerplate) in [`LICENSE.txt`](LICENSE.txt).
+© Samuel Seelig. Alle Rechte vorbehalten. Fotos, Texte, Design System und Code dürfen ohne Zustimmung nicht weiterverwendet werden. Hinweise zu Bestandteilen Dritter (Sofia Pro, HTML5 Boilerplate) in `LICENSE.txt`.
 
 ## Kontakt
 
 - E-Mail: info@seelig-designs.eu
-- Instagram: [@samuel.seelig](https://www.instagram.com/samuel.seelig/)
-- Pexels: [Samuel Seelig](https://www.pexels.com/de-de/@samuel-seelig-5998373/)
+- GitHub: https://github.com/LegendeSamuel
+- Instagram: https://www.instagram.com/samuel.seelig/
+- Pexels: https://www.pexels.com/de-de/@samuel-seelig-5998373/

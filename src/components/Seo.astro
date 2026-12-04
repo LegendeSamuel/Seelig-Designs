@@ -1,0 +1,79 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = "/img/featured/pexels-samuel-seelig-5998373-28406260.jpg",
+  noindex = false,
+} = Astro.props;
+
+const base = Astro.site ?? new URL("https://seelig-designs.eu");
+const canonical = new URL(Astro.url.pathname, base);
+const ogImage = new URL(image, base);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${base.origin}/#person`,
+      name: site.name,
+      url: base.origin,
+      email: `mailto:${site.email}`,
+      jobTitle: "Digitale Projekte, KI-Automatisierung und Betrieb",
+      description:
+        "Projektmanagement, KI-Automatisierung und Betrieb mit Hintergrund in Fotografie und Design.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Heppenheim",
+        addressCountry: "DE",
+      },
+      sameAs: [site.github, site.instagram, site.pexels],
+      knowsLanguage: ["de", "en"],
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Hochschule RheinMain",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${base.origin}/#website`,
+      url: base.origin,
+      name: site.name,
+      inLanguage: "de-DE",
+      publisher: { "@id": `${base.origin}/#person` },
+    },
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="de_DE" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<meta name="theme-color" content="#121212" />
+<link rel="author" href={site.github} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

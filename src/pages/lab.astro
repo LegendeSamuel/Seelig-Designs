@@ -1,0 +1,152 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LabCard from "../components/LabCard.astro";
+import { lab } from "../data/lab";
+import activity from "../data/activity.json";
+
+const projects = lab.filter((item) => item.badge !== "nachbau");
+const rebuilds = lab.filter((item) => item.badge === "nachbau");
+
+const dateFormat = new Intl.DateTimeFormat("de-DE", {
+  month: "short",
+  year: "numeric",
+});
+
+const log = [
+  {
+    date: "Dezember 2026",
+    title: "Website-Redesign",
+    text: "Neue Informationsarchitektur, Fallakten, Fotografie-Umzug und ein Content-Modell, das neue Projekte in einer Datei aufnimmt.",
+  },
+  {
+    date: "November 2026",
+    title: "Lebenslauf aktualisiert",
+    text: "Stand November 2026 mit Werkstudentenstelle, Erasmus, LARK AI Solutions und den ausgewählten Projekten.",
+  },
+  {
+    date: "2026",
+    title: "Kommandozentrale auf 15 Projekte erweitert",
+    text: "Ein gemeinsamer Stand für Projekte, Geräte und Agenten. Projektabschluss als Regel, nicht als Absicht.",
+  },
+];
+---
+
+<BaseLayout
+  title="Lab — Samuel Seelig"
+  description="Was ich gerade lerne, baue und betreibe: boot.dev, Prüfwerkzeug, WetterWallpaper, Heimserver und Lernprojekte — mit ehrlichem Label."
+>
+  <section class="gallery-hero">
+    <div class="shell">
+      <p class="eyebrow">Lab</p>
+      <h1>Lernen und betreiben.</h1>
+      <p class="lead" style="margin-top: 1.5rem;">
+        Was gerade läuft: Lernprojekte, eigene Werkzeuge und der Server im
+        Keller. Jede Karte ist markiert — verantwortet, KI-gestützt oder
+        Nachbau.
+      </p>
+
+      <div class="boot-line">
+        <div>
+          <p>boot.dev · Backend Developer Path</p>
+          <div class="boot-track" aria-hidden="true"><span></span></div>
+        </div>
+        <span class="boot-value">20 %</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Werkstatt</p>
+          <h2>Was läuft.</h2>
+        </div>
+        <p class="lead">
+          Keine Sammlung von Logos, sondern Dinge, die ich benutze, teste oder
+          betreibe. Die Rolle steht auf jeder Karte.
+        </p>
+      </div>
+
+      <div class="lab-grid lab-grid--two">
+        {projects.map((item) => <LabCard item={item} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Logbuch</p>
+          <h2>Zuletzt.</h2>
+        </div>
+        <p class="lead">
+          Ein kurzer Blick auf das, was sich bewegt hat. Die GitHub-Zeile wird
+          beim Build automatisch aus den öffentlichen Repositories gefüllt.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <ul class="timeline">
+            {log.map((entry) => (
+              <li>
+                <span class="year">{entry.date}</span>
+                <h3>{entry.title}</h3>
+                <p>{entry.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="eyebrow" style="margin-bottom: 1rem;">Zuletzt auf GitHub</h2>
+          {
+            activity.repos.length > 0 ? (
+              <ul class="repo-list">
+                {activity.repos.map((repo) => (
+                  <li>
+                    <a href={repo.url} target="_blank" rel="noopener">
+                      <span>{repo.name}</span>
+                      <span class="meta">{dateFormat.format(new Date(repo.pushedAt))}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="muted">Wird beim nächsten Build aktualisiert.</p>
+            )
+          }
+          {
+            activity.updatedAt && (
+              <p class="mono" style="margin-top: 1rem;">
+                Stand {new Date(activity.updatedAt).toLocaleDateString("de-DE")}
+              </p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Nachbau</p>
+          <h2>Gelernt, nicht gebaut.</h2>
+        </div>
+        <p class="lead">
+          Zwei Nachbauten, um Aufbau und Grenzen fremder Produkte zu verstehen.
+          Kein eigener Code, kein eigener Anteil — und deshalb auch keine
+          Fallakte.
+        </p>
+      </div>
+
+      <div class="lab-grid lab-grid--two">
+        {rebuilds.map((item) => <LabCard item={item} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,216 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import galleryData from "../data/gallery.json";
+
+const total = galleryData.reduce((sum, category) => sum + category.count, 0);
+---
+
+<BaseLayout
+  title="Fotografie — Samuel Seelig"
+  description="Fotografie von Samuel Seelig: Portraits, Hochzeiten, Events, Street, Landschaft, Architektur und Stylized. Seelig Designs ist das Fotografie-Label."
+  image="/img/featured/pexels-samuel-seelig-5998373-28406260.jpg"
+>
+  <section class="gallery-hero">
+    <div class="shell">
+      <p class="eyebrow">Sehen · Seelig Designs</p>
+      <h1>Sehen.</h1>
+      <p class="lead" style="margin-top: 1.5rem;">
+        Fotografie ist mein Handwerk. Sie schärft den Blick für das, was ein
+        Produkt trägt — und für das, was nur dekoriert. Seit 2019 fotografiere
+        ich Portraits, Hochzeiten, Events, Street, Landschaft und Architektur.
+      </p>
+
+      <div class="gallery-stats">
+        <div><strong>6+</strong><span>Jahre Erfahrung</span></div>
+        <div><strong>100+</strong><span>Shootings</span></div>
+        <div><strong>5</strong><span>Kunden</span></div>
+        <div><strong>{total}</strong><span>Bilder in der Auswahl</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="filter-bar" role="group" aria-label="Galerie filtern">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">
+          Alle
+        </button>
+        {
+          galleryData.map((category) => (
+            <button
+              class="chip"
+              type="button"
+              data-filter={category.slug}
+              aria-pressed="false"
+            >
+              {category.name}
+            </button>
+          ))
+        }
+        <span class="gallery-count" data-gallery-count>{total} Bilder</span>
+      </div>
+
+      <div class="gallery-masonry" data-gallery>
+        {
+          galleryData.map((category) =>
+            category.images.map((image, index) => (
+              <figure class="gallery-item" data-category={category.slug}>
+                <button
+                  class="gallery-open"
+                  type="button"
+                  data-src={image.src}
+                  data-alt={image.alt}
+                  data-caption={`${category.name} · ${String(index + 1).padStart(2, "0")}`}
+                  aria-label={`${image.alt} öffnen`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              </figure>
+            )),
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell section-head">
+      <div>
+        <p class="eyebrow">Buchen</p>
+        <h2>Lust auf Bilder?</h2>
+      </div>
+      <div>
+        <p class="lead">
+          Portrait, Hochzeit, Event oder eine Geschichte, die noch kein Wort
+          hat. Schreib mir, was du vorhast — ich melde mich mit einem Vorschlag.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/kontakt/?anlass=fotografie">
+            Termin anfragen
+          </a>
+          <a
+            class="btn btn--ghost"
+            href="https://www.pexels.com/de-de/@samuel-seelig-5998373/"
+            target="_blank"
+            rel="noopener"
+          >
+            Portfolio auf Pexels
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Bildansicht">
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <span class="lightbox__counter" data-lightbox-counter></span>
+        <button
+          class="lightbox__close"
+          type="button"
+          data-lightbox-close
+          aria-label="Bildansicht schließen"
+        >
+          ×
+        </button>
+      </div>
+      <div class="lightbox__stage">
+        <button
+          class="lightbox__nav"
+          type="button"
+          data-lightbox-prev
+          aria-label="Vorheriges Bild"
+        >
+          ←
+        </button>
+        <img data-lightbox-img alt="" />
+        <button
+          class="lightbox__nav"
+          type="button"
+          data-lightbox-next
+          aria-label="Nächstes Bild"
+        >
+          →
+        </button>
+      </div>
+      <p class="lightbox__caption" data-lightbox-caption></p>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  const dialog = document.getElementById("lightbox");
+  const image = document.querySelector("[data-lightbox-img]");
+  const caption = document.querySelector("[data-lightbox-caption]");
+  const counter = document.querySelector("[data-lightbox-counter]");
+  const openers = [...document.querySelectorAll(".gallery-open")];
+  const filters = [...document.querySelectorAll("[data-filter]")];
+  const items = [...document.querySelectorAll(".gallery-item")];
+  const count = document.querySelector("[data-gallery-count]");
+
+  let visible = [];
+  let current = 0;
+
+  function collectVisible() {
+    visible = [...document.querySelectorAll(".gallery-item:not([hidden]) .gallery-open")];
+  }
+
+  function show(index) {
+    if (!visible.length) return;
+    current = (index + visible.length) % visible.length;
+    const opener = visible[current];
+    image.src = opener.dataset.src;
+    image.alt = opener.dataset.alt || "";
+    caption.textContent = opener.dataset.caption || "";
+    counter.textContent = `${current + 1} / ${visible.length}`;
+  }
+
+  openers.forEach((opener) => {
+    opener.addEventListener("click", () => {
+      collectVisible();
+      const index = visible.indexOf(opener);
+      show(index < 0 ? 0 : index);
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+
+  document.querySelector("[data-lightbox-close]")?.addEventListener("click", () => {
+    if (dialog instanceof HTMLDialogElement) dialog.close();
+  });
+
+  document.querySelector("[data-lightbox-prev]")?.addEventListener("click", () => show(current - 1));
+  document.querySelector("[data-lightbox-next]")?.addEventListener("click", () => show(current + 1));
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      const value = filter.dataset.filter;
+      filters.forEach((item) => item.setAttribute("aria-pressed", String(item === filter)));
+
+      let shown = 0;
+      items.forEach((item) => {
+        const match = value === "all" || item.dataset.category === value;
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+
+      if (count) count.textContent = `${shown} Bilder`;
+      collectVisible();
+    });
+  });
+</script>

@@ -1,0 +1,778 @@
+[
+  {
+    "slug": "portraits",
+    "name": "Portraits",
+    "count": 10,
+    "images": [
+      {
+        "src": "/img/gallery/Portraits/IMG_0807.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Portraits/IMG_2158-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Portraits/IMG_2160-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Portraits/IMG_2169.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Portraits/IMG_2199.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Portraits/IMG_2202.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Portraits/IMG_2209.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 7"
+      },
+      {
+        "src": "/img/gallery/Portraits/IMG_2264.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 8"
+      },
+      {
+        "src": "/img/gallery/Portraits/pexels-samuel-seelig-5998373-28898037.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 9"
+      },
+      {
+        "src": "/img/gallery/Portraits/pexels-samuel-seelig-5998373-28898148.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Portraits: Fotografie von Samuel Seelig, Aufnahme 10"
+      }
+    ]
+  },
+  {
+    "slug": "hochzeit",
+    "name": "Hochzeit",
+    "count": 7,
+    "images": [
+      {
+        "src": "/img/gallery/Hochzeit/IMG_2419.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Hochzeit: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Hochzeit/IMG_2449.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Hochzeit: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Hochzeit/IMG_2454.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Hochzeit: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Hochzeit/IMG_2741.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Hochzeit: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Hochzeit/IMG_2811.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Hochzeit: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Hochzeit/IMG_3131.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Hochzeit: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Hochzeit/IMG_3141.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Hochzeit: Fotografie von Samuel Seelig, Aufnahme 7"
+      }
+    ]
+  },
+  {
+    "slug": "events",
+    "name": "Events",
+    "count": 22,
+    "images": [
+      {
+        "src": "/img/gallery/Events/IMG_2419-2.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_2419.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_2449-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_2449.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_2454-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_2454.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_2741.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 7"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_2811.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 8"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_3131.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 9"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_3141.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 10"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_20240813_123425_405.webp",
+        "width": 1440,
+        "height": 1440,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 11"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_20240813_123425_597.webp",
+        "width": 1440,
+        "height": 1440,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 12"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_20240814_054129_732.webp",
+        "width": 1440,
+        "height": 1440,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 13"
+      },
+      {
+        "src": "/img/gallery/Events/IMG_20240814_054130_024.webp",
+        "width": 1440,
+        "height": 1440,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 14"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480131.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 15"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480133.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 16"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480134.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 17"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480136.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 18"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480140.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 19"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480163.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 20"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480164.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 21"
+      },
+      {
+        "src": "/img/gallery/Events/pexels-samuel-seelig-5998373-28480165.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Events: Fotografie von Samuel Seelig, Aufnahme 22"
+      }
+    ]
+  },
+  {
+    "slug": "street",
+    "name": "Street",
+    "count": 29,
+    "images": [
+      {
+        "src": "/img/gallery/Street/IMG_2156-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2158-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2159-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2160-2.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2169.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2184.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2199.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 7"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2202.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 8"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2209.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 9"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_2264.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 10"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_9291.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 11"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_9293.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 12"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_9296.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 13"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_20240817_175910_785.webp",
+        "width": 1080,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 14"
+      },
+      {
+        "src": "/img/gallery/Street/IMG_20240817_175910_845.webp",
+        "width": 1080,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 15"
+      },
+      {
+        "src": "/img/gallery/Street/IMG1.webp",
+        "width": 1080,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 16"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28358722.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 17"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28358732.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 18"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28358748.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 19"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28406255.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 20"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28872961.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 21"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28872997.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 22"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28898037.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 23"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28898040.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 24"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28898055.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 25"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28898057.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 26"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-28898148.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 27"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-31112751.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 28"
+      },
+      {
+        "src": "/img/gallery/Street/pexels-samuel-seelig-5998373-31112753.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Street: Fotografie von Samuel Seelig, Aufnahme 29"
+      }
+    ]
+  },
+  {
+    "slug": "landschaft-natur",
+    "name": "Landschaft & Natur",
+    "count": 23,
+    "images": [
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_1707-2.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_1756-2.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_2089-2.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_2187.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_2225-2.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_2241-2.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_2311.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 7"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/IMG_9674.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 8"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-28375683.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 9"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-28406249.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 10"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-28406257.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 11"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-28872960.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 12"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-28872966.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 13"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-28898041.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 14"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527098.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 15"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527112.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 16"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527143.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 17"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527145.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 18"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-31112780.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 19"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-31112784.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 20"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/Pilze-08.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 21"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/Pilze-32.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 22"
+      },
+      {
+        "src": "/img/gallery/Landschaft-Natur/Pilze-36.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": "Landschaft & Natur: Fotografie von Samuel Seelig, Aufnahme 23"
+      }
+    ]
+  },
+  {
+    "slug": "architektur",
+    "name": "Architektur",
+    "count": 14,
+    "images": [
+      {
+        "src": "/img/gallery/Architektur/IMG_1691.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Architektur/IMG_1722.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Architektur/IMG_1728.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Architektur/IMG_1729.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-28358760.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-28358769.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-28375681.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 7"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-28898162.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 8"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-28898165.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 9"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-28898167.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 10"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-31112749.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 11"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-31112760.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 12"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-31112761.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 13"
+      },
+      {
+        "src": "/img/gallery/Architektur/pexels-samuel-seelig-5998373-31112772.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Architektur: Fotografie von Samuel Seelig, Aufnahme 14"
+      }
+    ]
+  },
+  {
+    "slug": "stylized",
+    "name": "Stylized",
+    "count": 8,
+    "images": [
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-01.webp",
+        "width": 608,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-05.webp",
+        "width": 608,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-08.webp",
+        "width": 608,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-11.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-14.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-15.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-16.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 7"
+      },
+      {
+        "src": "/img/gallery/Stylized/SS---5-Stars-18.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Stylized: Fotografie von Samuel Seelig, Aufnahme 8"
+      }
+    ]
+  },
+  {
+    "slug": "technik",
+    "name": "Technik",
+    "count": 7,
+    "images": [
+      {
+        "src": "/img/gallery/Technik/IMG_1691.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Technik: Fotografie von Samuel Seelig, Aufnahme 1"
+      },
+      {
+        "src": "/img/gallery/Technik/IMG_1722.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Technik: Fotografie von Samuel Seelig, Aufnahme 2"
+      },
+      {
+        "src": "/img/gallery/Technik/IMG_1728.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Technik: Fotografie von Samuel Seelig, Aufnahme 3"
+      },
+      {
+        "src": "/img/gallery/Technik/IMG_1729.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Technik: Fotografie von Samuel Seelig, Aufnahme 4"
+      },
+      {
+        "src": "/img/gallery/Technik/pexels-samuel-seelig-5998373-28898162.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Technik: Fotografie von Samuel Seelig, Aufnahme 5"
+      },
+      {
+        "src": "/img/gallery/Technik/pexels-samuel-seelig-5998373-28898165.webp",
+        "width": 720,
+        "height": 1080,
+        "alt": "Technik: Fotografie von Samuel Seelig, Aufnahme 6"
+      },
+      {
+        "src": "/img/gallery/Technik/pexels-samuel-seelig-5998373-28898167.webp",
+        "width": 1620,
+        "height": 1080,
+        "alt": "Technik: Fotografie von Samuel Seelig, Aufnahme 7"
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div>
+        <img
+          class="footer-mark"
+          src="/img/Logo_blk.svg"
+          alt=""
+          width="35"
+          height="32"
+          aria-hidden="true"
+        />
+        <h2 class="footer-heading">Lass uns reden.</h2>
+        <p class="footer-sub">
+          Ob Rolle, Projekt oder Fotografie — schreib mir. Ich antworte
+          in der Regel innerhalb von zwei Werktagen.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Kontakt</h2>
+        <ul class="footer-links">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href={site.github} target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Seiten</h2>
+        <ul class="footer-links">
+          {site.nav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+          <li><a href={site.cv}>CV als PDF</a></li>
+          <li><a href="/impressum/">Impressum</a></li>
+          <li><a href="/datenschutz/">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-meta">
+      <span>© {year} Samuel Seelig</span>
+      <span>Seelig Designs ist das Fotografie-Label.</span>
+      <span>Heppenheim · remote</span>
+    </div>
+  </div>
+</footer>

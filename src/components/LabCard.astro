@@ -1,0 +1,32 @@
+---
+import { badgeLabels, type Badge } from "../data/site";
+
+interface Props {
+  item: {
+    title: string;
+    short: string;
+    role: string;
+    badge: Badge;
+    facts: string[];
+    href?: string;
+  };
+}
+
+const { item } = Astro.props;
+const Tag = item.href ? "a" : "div";
+const linkProps = item.href
+  ? { href: item.href, target: "_blank", rel: "noopener" }
+  : {};
+---
+
+<Tag class="lab-card" {...linkProps}>
+  <span class={`badge badge--${item.badge}`}>{badgeLabels[item.badge]}</span>
+  <h3>{item.title}</h3>
+  <p>{item.short}</p>
+  <p class="mono" style="font-size: 0.58rem; letter-spacing: 0.06em;">
+    {item.role}
+  </p>
+  <div class="lab-facts">
+    {item.facts.map((fact) => <span>{fact}</span>)}
+  </div>
+</Tag>

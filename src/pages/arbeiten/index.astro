@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+const entries = (await getCollection("projekte")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Arbeiten — Samuel Seelig"
+  description="Vier Fallakten: Projektmanagement, KI-Automatisierung, Betrieb und Fotografie. Mit Rolle, Entscheidung und Ergebnis."
+>
+  <section class="gallery-hero">
+    <div class="shell">
+      <p class="eyebrow">Arbeiten</p>
+      <h1>Fallakten.</h1>
+      <p class="lead" style="margin-top: 1.5rem;">
+        Vier Fälle, die zusammen zeigen, wie ich arbeite: vom Bedarf über die
+        Umsetzung bis zum Betrieb. Jeder Fall nennt meine Rolle, die
+        Entscheidung und das Ergebnis — und die Grenze.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="case-grid">
+        {entries.map((entry, index) => (
+          <ProjectCard entry={entry} index={index + 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
