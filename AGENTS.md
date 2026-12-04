@@ -9,8 +9,10 @@ Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/READ
 - Zweite Stimme ist System-Monospace für Labels, Metadaten und Logbuch. Kein zusätzlicher Webfont.
 - Texte auf Deutsch, Du-Form, ohne Emoji. Details im Abschnitt „Content fundamentals“ des Design-System-README.
 - Motion: native CSS Scroll-Driven Animations und View Transitions, immer mit `prefers-reduced-motion`. Keine Animation ohne erzählerische Aufgabe.
+- Lichtpunkt (Amber-Schein folgt dem Zeiger, wie in der Kommandozentrale): `src/scripts/glow.ts` + Abschnitt „Lichtpunkt“ in `global.css`. Gilt für `.case-card`, `.artifact`, `.lab-card`, `.station-card`, `.contact-panel`; neue Kartentypen an beiden Stellen ergänzen.
 
 ## Inhalt und Ehrlichkeit
+- **Neues Projekt aufnehmen: zuerst [`docs/NEUES-PROJEKT.md`](docs/NEUES-PROJEKT.md) lesen** (Fallakte oder Lab, Frontmatter, Zahlenstellen, Prüfung).
 - Ein Fall = eine Datei in `src/content/projekte/<slug>.md`; Schema in `src/content.config.ts`.
 - Jede Fallkarte trägt ein Badge: `verantwortet`, `ki` oder `nachbau`. Keine Karte ohne ehrliche Zuordnung.
 - Keine Code-Autorenschaft behaupten, die nicht stimmt. Rollen, KI-Anteil und Grenzen stehen in `limit`.

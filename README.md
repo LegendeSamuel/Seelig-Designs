@@ -55,6 +55,8 @@ Der Build führt automatisch `npm run gallery` und `npm run activity` aus. Beide
 
 ### Neuen Fall anlegen
 
+Ausführliche Anleitung für Menschen und Agenten: [`docs/NEUES-PROJEKT.md`](docs/NEUES-PROJEKT.md). Kurzfassung:
+
 1. Datei `src/content/projekte/<slug>.md` anlegen.
 2. Frontmatter ausfüllen:
 
@@ -65,14 +67,14 @@ short: "Ein Satz, worum es geht."
 role: "Was du verantwortet hast"
 period: "2026"
 year: 2026
-metric: "15"
+metric: "18"
 metricLabel: "Projekte in einem gemeinsamen Stand"
 badge: "verantwortet"        # verantwortet | ki | nachbau
 status: "laufend"
 stack: ["Docker", "Git"]
 order: 5
 featured: false
-cover: "console"             # workflow | chart | pdf | console
+cover: "console"             # workflow | chart | pdf | console | server | crystal | weather
 limit: "Was du nicht behauptest."
 link: "https://…"            # optional
 linkLabel: "Live ansehen"    # optional

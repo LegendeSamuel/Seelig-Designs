@@ -2799,6 +2799,52 @@ button {
   }
 }
 
+/* ---------- Lichtpunkt: Amber-Schein folgt dem Zeiger ----------
+   Wie in der Kommandozentrale. --mx/--my setzt src/scripts/glow.ts,
+   --glanz blendet den Schein beim Hover weich ein und aus.
+   Neue Kartentypen: Klasse in beide Selektorlisten unten und in
+   GLOW_SELECTOR (glow.ts) aufnehmen. Rein dekorativ, Inhalt bleibt
+   ohne Zeiger vollständig lesbar. */
+
+@property --glanz {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:is(.case-card, .artifact, .lab-card, .station-card, .contact-panel) {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+}
+
+:is(.case-card, .artifact, .lab-card, .station-card, .contact-panel)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 300px at var(--mx) var(--my),
+    rgb(242 160 7 / calc(var(--glanz, 0) * 0.12)),
+    transparent 70%
+  );
+  transition: --glanz 0.3s ease;
+}
+
+@media (hover: hover) {
+  :is(.case-card, .artifact, .lab-card, .station-card, .contact-panel):hover {
+    --glanz: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.case-card, .artifact, .lab-card, .station-card, .contact-panel)::after {
+    transition: none;
+  }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
