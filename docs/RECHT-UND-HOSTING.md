@@ -21,14 +21,22 @@ und Hinweistext gezeigt; das echte iframe (über `youtube-nocookie.com`) lädt
 **erst nach Klick**. Damit werden vor der aktiven Einwilligung keine Daten an
 Google übertragen – gut für Datenschutz *und* Ladezeit.
 
-### ✅ Schriften – Sofia Pro über Adobe Fonts
-Sofia Pro kommt über das Adobe-Fonts-Kit `ycu3fcu` (`use.typekit.net`). Die
-Lizenz deckt nur diese Einbindung ab, **nicht** das Selbst-Hosten der
-WOFF2-Dateien; die wurden deshalb im November 2026 entfernt (Anlass: Anfrage
-von Font Radar im Auftrag von Mostardesign).
-- Folge: IP-Übertragung an Adobe (ggf. USA). Ist in der Datenschutzerklärung
-  genannt (Abschnitt „Schriftarten (Adobe Fonts)“).
-- Keine Schriftdateien wieder ins Repository legen.
+### ✅ Schriften – Lexend, lokal ausgeliefert (seit 04.12.2026)
+Bis November 2026 kam Sofia Pro über das Adobe-Fonts-Kit `ycu3fcu`
+(`use.typekit.net`). Die Lizenz deckte nur diese Einbindung ab, **nicht** das
+Selbst-Hosten der WOFF2-Dateien; die wurden deshalb im November 2026 entfernt
+(Anlass: Anfrage von Font Radar im Auftrag von Mostardesign).
+
+Seit **04.12.2026** nutzt die Website **Lexend** unter der **SIL Open Font
+License 1.1** (Lizenztext: `css/OFL-Lexend.txt`). Die Schrift
+(`css/lexend-var.woff2`, variabel 100–900) wird **lokal von derselben Domain**
+ausgeliefert (`css/lexend.css`); es gibt keine Verbindung zu Adobe Fonts,
+Typekit oder anderen Schrift-CDNs und damit keine IP-Übertragung an Adobe
+bzw. in die USA. Die OFL erlaubt das Selbsthosten ausdrücklich.
+- Folge: Die Datenschutzerklärung ist anzupassen – der Abschnitt
+  „Schriftarten“ nannte bisher Adobe Fonts (in `privacy-policy.html` bereits
+  auf lokal ausgelieferte Schrift umgestellt, juristisch noch zu prüfen).
+- Keine Sofia-Pro-/Typekit-Dateien wieder ins Repository legen.
 
 ### 🟠 Kontaktformular über Formspree (USA)
 `contact.html` schickt das Formular an `formspree.io` – ein US-Dienst, der die
@@ -59,7 +67,7 @@ tatsächlichen Setup passen. Sie muss **alle** eingesetzten Dienste abdecken:
 - [ ] **Formspree** (Kontaktformular) nennen.
 - [ ] **YouTube** (Showreel) nennen – ist bereits enthalten, an die gewählte
       Lösung aus Punkt 1 anpassen.
-- [x] **Schriften**: Adobe Fonts (Sofia Pro) – in der Datenschutzerklärung genannt.
+- [ ] **Schriften**: Lexend (SIL OFL 1.1), lokal ausgeliefert – Abschnitt in der Datenschutzerklärung anpassen (bisher Adobe Fonts).
 - [ ] **WhatsApp**-Link (Klick führt zu Meta/WhatsApp) nennen.
 - [ ] Betroffenenrechte, Rechtsgrundlagen (Art. 6 DSGVO), Kontakt der
       verantwortlichen Stelle.
@@ -81,7 +89,7 @@ Verträge zur Auftragsverarbeitung mit allen Dienstleistern, die
 personenbezogene Daten verarbeiten:
 - [ ] GitHub (Hosting)
 - [ ] Formspree (Formular)
-- [ ] Adobe (Fonts), Google (YouTube)
+- [ ] Google (YouTube) – Adobe Fonts entfällt seit 04.12.2026 (Lexend lokal)
 
 ## 6. AGB & Widerruf
 
@@ -107,29 +115,26 @@ personenbezogene Daten verarbeiten:
 
 ## 8. Hosting & Domain (Stand: 04.12.2026)
 
-> **Redesign 04.12.2026:** Der Branch `redesign` bereitet den Umzug auf
-> Cloudflare Workers mit Static Assets vor. Solange `main` live ist, gilt
-> GitHub Pages. Nach dem Launch Abschnitt 8, die Datenschutzerklärung und
-> `public/_redirects` gemeinsam prüfen. Die alte `CNAME`-Datei liegt im Branch
-> unter `legacy/CNAME`.
-
-Die Seite läuft auf **GitHub Pages** unter der eigenen Domain
-**`https://seelig-designs.eu/`** (kostenlos, mit HTTPS). Domain und Postfach
-liegen bei **IONOS** (Paket „Mail Basic 1“). Die **DNS-Zone liegt seit
-25.11.2026 bei Cloudflare** (Nameserver `etienne`/`liv.ns.cloudflare.com`);
-DNS-Änderungen also im Cloudflare-Dashboard, nicht bei IONOS. Verlauf und
-Begründungen: [PROJEKTVERLAUF.md](PROJEKTVERLAUF.md).
+Die Seite läuft seit 04.12.2026 auf **Cloudflare Workers mit Static Assets**
+(Worker `seelig-designs`) unter **`https://seelig-designs.eu/`**. Vorher
+GitHub Pages; Pages ist abgeschaltet. Domain und Postfach liegen bei **IONOS**
+(Paket „Mail Basic 1“). Die **DNS-Zone liegt seit 25.11.2026 bei Cloudflare**
+(Nameserver `etienne`/`liv.ns.cloudflare.com`); DNS-Änderungen also im
+Cloudflare-Dashboard, nicht bei IONOS. Verlauf und Begründungen:
+[PROJEKTVERLAUF.md](PROJEKTVERLAUF.md).
 
 **Aufbau**
-- DNS bei Cloudflare: vier `A`- und vier `AAAA`-Records auf GitHub Pages
-  (`185.199.108–111.153`, `2606:50c0:8000–8003::153`), `www` als `CNAME` auf
-  `legendesamuel.github.io`. Hauptadresse ist die Domain ohne `www`.
-- Im Repo liegt eine `CNAME`-Datei mit dem Inhalt `seelig-designs.eu`. Sie darf
-  nicht gelöscht werden, sonst entfällt die Custom Domain.
-- Die alte Adresse `legendesamuel.github.io/Seelig-Designs/` leitet automatisch
-  per 301 auf die neue Domain weiter.
-- Die Domain ist in GitHub (Settings → Pages) per TXT-Record verifiziert,
-  „Enforce HTTPS" ist aktiv.
+- `seelig-designs.eu` und `www.seelig-designs.eu` sind **Custom Domains** des
+  Workers (in `wrangler.jsonc` unter `routes`). Cloudflare verwaltet die
+  DNS-Einträge dafür selbst; keine eigenen A/AAAA/CNAME-Einträge für diese
+  Namen anlegen, sonst schlägt das Deployment fehl.
+- `src/worker.ts` leitet `www` per 301 auf die Adresse ohne `www`; alles
+  andere kommt aus `dist/` (inklusive `_headers`, `_redirects`, 404-Seite).
+- Testadresse: `seelig-designs.samuelseelig.workers.dev`.
+- Deployment: `npm run build` und `npx wrangler deploy`, oder automatisch bei
+  jedem Push auf `main` über Cloudflare Workers Builds (Worker mit dem Repo
+  verbunden). Kein zeitgesteuerter Neubau.
+- Die alte `CNAME`-Datei liegt nur noch als Archiv in `legacy/CNAME`.
 - Mail: MX (`mx00`/`mx01.ionos.de`), SPF (`include:_spf-eu.ionos.com`) und
   DMARC (`CNAME` auf `dmarc.ionos.de`) sind in der Cloudflare-Zone vorhanden.
   **DKIM (`s1-ionos`/`s2-ionos._domainkey`) fehlt seit dem Umzug** (geprüft
@@ -146,9 +151,8 @@ Begründungen: [PROJEKTVERLAUF.md](PROJEKTVERLAUF.md).
 **Bei Änderungen am Code beachten**
 - `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml` und `robots.txt`
   verwenden ausschließlich `https://seelig-designs.eu/…`.
-- Alternativen zu GitHub Pages (Codeberg Pages, Netlify, Cloudflare Pages,
-  eigener Server mit Caddy) bleiben möglich. Dann müssen DNS-Records und die
-  `CNAME`-Datei angepasst werden.
+- Beim Wechsel des Hosts Datenschutzerklärung (Abschnitt „Hosting“),
+  `public/_headers` und diesen Abschnitt gemeinsam anpassen.
 
 ---
 

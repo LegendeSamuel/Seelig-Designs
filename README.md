@@ -105,8 +105,8 @@ Die Detailseite und die Karte entstehen automatisch. Das Badge ist Pflicht: **ve
 
 - Farben, Abstände, Radien und Schatten nur über `design-system/tokens.css` (Quelle: `tokens.json`).
 - Amber `#f2a007` ist der einzige Akzent. Keine zweite Signalfarbe.
-- Sofia Pro ausschließlich über Adobe Fonts (`use.typekit.net/ycu3fcu.css`), nie als Datei ins Repo.
-- Zweite Stimme: System-Monospace für Labels, Metadaten und Logbuch — kein zusätzlicher Webfont.
+- Schrift ist Lexend (SIL OFL 1.1), lokal aus `css/lexend-var.woff2`, eingebunden über `design-system/tokens.css`. Kein Typekit, keine Google Fonts.
+- Zweite Stimme: System-Monospace für Labels, Metadaten und Logbuch, kein zusätzlicher Webfont.
 - Texte auf Deutsch, Du-Form, ohne Emoji. Details im Abschnitt „Content fundamentals“ in `design-system/README.md`.
 
 ## Deployment (Cloudflare Workers)
@@ -120,14 +120,15 @@ npx wrangler deploy
 - `public/_redirects` leitet die alten `.html`-Adressen auf die neuen Pfade um.
 - `public/_headers` setzt Security-Header und lange Cache-Zeiten für Bilder.
 - Die CSP erlaubt derzeit `'unsafe-inline'` für die kleinen Inline-Skripte (Menü, Galerie). Bei Gelegenheit per Hash oder Nonce verschärfen.
-- Preview zuerst auf einer `*.workers.dev`- oder `next.seelig-designs.eu`-Adresse testen, dann Apex und `www` umschalten.
-- **Wichtig:** Solange die Seite auf GitHub Pages läuft, gilt dort weiter die alte `main`-Version. Die Datenschutzerklärung nennt bereits Cloudflare; beim Launch muss der tatsächliche Host dazu passen.
+- Live seit 04.12.2026 unter `seelig-designs.eu` (Custom Domains in `wrangler.jsonc`), Testadresse `seelig-designs.samuelseelig.workers.dev`.
+- `src/worker.ts` leitet `www` auf die Hauptadresse um.
+- Ein Push auf `main` baut und deployt automatisch (Cloudflare Workers Builds). Kein täglicher Neubau.
 
 ## Vor dem Launch
 
-- [ ] Cloudflare-Worker anlegen, Domain verbinden, Preview prüfen.
-- [ ] Rollen und KI-Anteil in den fünf Fallakten gegen die Realität prüfen.
-- [ ] Datenschutzerklärung mit dem tatsächlichen Host abgleichen.
+- [x] Cloudflare-Worker anlegen, Domain verbinden, Preview prüfen.
+- [x] Rollen und KI-Anteil in den fünf Fallakten gegen die Realität prüfen.
+- [x] Datenschutzerklärung mit dem tatsächlichen Host abgleichen.
 - [ ] `public/cv` durch den finalen Lebenslauf ersetzen.
 - [ ] Lighthouse auf Mobil prüfen (LCP, CLS, Kontrast).
 - [ ] Optional: geschwärzte Screenshots der Artefakte statt der Textkarten.
@@ -135,7 +136,7 @@ npx wrangler deploy
 
 ## Rechtliches
 
-© Samuel Seelig. Alle Rechte vorbehalten. Fotos, Texte, Design System und Code dürfen ohne Zustimmung nicht weiterverwendet werden. Hinweise zu Bestandteilen Dritter (Sofia Pro, HTML5 Boilerplate) in `LICENSE.txt`.
+© Samuel Seelig. Alle Rechte vorbehalten. Das Repository ist öffentlich einsehbar, aber nicht frei lizenziert: Fotos, Videos, Logos, Texte, Design System und Code dürfen ohne Zustimmung nicht weiterverwendet werden. Details und Hinweise zu Bestandteilen Dritter (Lexend, HTML5 Boilerplate) in [`LICENSE.txt`](LICENSE.txt).
 
 ## Kontakt
 

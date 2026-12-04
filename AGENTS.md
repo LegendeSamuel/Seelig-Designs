@@ -5,7 +5,7 @@ Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/READ
 - Farben, Abstände, Radien, Schatten nur über die Variablen aus `design-system/tokens.css` (Quelle: `design-system/tokens.json`).
 - Das Website-CSS liegt seit dem Redesign in `src/styles/global.css`; die Tokens bleiben die Quelle.
 - Amber ist der einzige Akzent. Keine zweite Signalfarbe.
-- Sofia Pro nur über Adobe Fonts (`use.typekit.net/ycu3fcu.css`) einbinden, nie Schriftdateien ins Repo legen (Lizenz).
+- Schrift ist **Lexend** (SIL OFL 1.1), lokal ausgeliefert: `css/lexend.css` plus `css/lexend-var.woff2` (Lizenz: `css/OFL-Lexend.txt`), eingebunden über `design-system/tokens.css`; Vite bündelt die Datei in den Build. Keine Requests an Adobe Fonts/Typekit, Google Fonts oder andere Schrift-CDNs. Sofia Pro ist kommerziell und darf weder eingebunden noch ins Repo gelegt werden. Lexend hat keine echte Kursive: kein `font-style: italic`.
 - Zweite Stimme ist System-Monospace für Labels, Metadaten und Logbuch. Kein zusätzlicher Webfont.
 - Texte auf Deutsch, Du-Form, ohne Emoji. Details im Abschnitt „Content fundamentals“ des Design-System-README.
 - Motion: native CSS Scroll-Driven Animations und View Transitions, immer mit `prefers-reduced-motion`. Keine Animation ohne erzählerische Aufgabe.
@@ -22,7 +22,7 @@ Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/READ
 
 ## Betrieb und Doku
 - Astro 7, statischer Build nach `dist/`. `npm run build`, `npm run preview`.
-- Hosting-Ziel: Cloudflare Workers mit Static Assets (`wrangler.jsonc`), Preview zuerst auf einer Testadresse.
+- Hosting: Cloudflare Workers mit Static Assets (`wrangler.jsonc`, `src/worker.ts` für die www-Umleitung). Live seit 04.12.2026; GitHub Pages ist abgeschaltet. Push auf `main` baut und deployt automatisch (Workers Builds). Details: `docs/RECHT-UND-HOSTING.md`, Abschnitt 8.
 - Alte URLs werden über `public/_redirects` umgeleitet. `public/_headers` setzt Security- und Cache-Header.
 - `legacy/` ist Archiv und wird nicht deployed. Die alte `CNAME`-Datei liegt dort.
 - Die Datenschutzerklärung nennt Cloudflare. Beim Wechsel des Hosts Text und Betrieb gemeinsam aktualisieren.

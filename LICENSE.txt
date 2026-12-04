@@ -16,9 +16,10 @@ Anfragen zur Nutzung: samuelseelig@gmail.com
 Bestandteile Dritter
 --------------------
 
-Schrift „Sofia Pro“
-  Kommerzielle Schrift von Mostardesign, eingebunden über Adobe Fonts. Sie ist
-  nicht Teil dieses Repositorys und nicht von dieser Lizenz erfasst.
+Schrift „Lexend“
+  Frei lizenziert unter der SIL Open Font License 1.1 (Lizenztext:
+  css/OFL-Lexend.txt). Die Datei css/lexend-var.woff2 wird lokal ausgeliefert
+  und ist nicht von der übrigen Lizenz dieses Repositorys erfasst.
 
 HTML5 Boilerplate
   Teile des Grundgerüsts (u. a. .gitattributes, .editorconfig, robots.txt,
