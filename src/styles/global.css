@@ -2800,11 +2800,43 @@ button {
 }
 
 /* ---------- Lichtpunkt: Amber-Schein folgt dem Zeiger ----------
-   Wie in der Kommandozentrale. --mx/--my setzt src/scripts/glow.ts,
-   --glanz blendet den Schein beim Hover weich ein und aus.
+   Wie in der Kommandozentrale, über die ganze Seite. src/scripts/glow.ts
+   erzeugt .cursor-light, bewegt es per transform und steuert die
+   Deckkraft je Zone (Fotos weicher, Footer und Dialoge aus).
+   Auf Karten kommt ein stärkerer Schein dazu: --mx/--my setzt glow.ts,
+   --glanz blendet ihn ein (schnell) und aus (weich).
    Neue Kartentypen: Klasse in beide Selektorlisten unten und in
    GLOW_SELECTOR (glow.ts) aufnehmen. Rein dekorativ, Inhalt bleibt
    ohne Zeiger vollständig lesbar. */
+
+.cursor-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  width: 52rem;
+  height: 52rem;
+  margin: -26rem 0 0 -26rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(242 160 7 / 0.13),
+    rgb(242 160 7 / 0.05) 45%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100vw, -100vh, 0);
+  transition: opacity 0.45s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-light {
+    transition: none;
+  }
+}
 
 @property --glanz {
   syntax: "<number>";
@@ -2827,15 +2859,21 @@ button {
   pointer-events: none;
   background: radial-gradient(
     circle 300px at var(--mx) var(--my),
-    rgb(242 160 7 / calc(var(--glanz, 0) * 0.12)),
+    rgb(242 160 7 / calc(var(--glanz, 0) * 0.1)),
     transparent 70%
   );
-  transition: --glanz 0.3s ease;
+  /* Ausblenden weich */
+  transition: --glanz 0.4s ease-out;
 }
 
 @media (hover: hover) {
   :is(.case-card, .artifact, .lab-card, .station-card, .contact-panel):hover {
     --glanz: 1;
+  }
+
+  /* Einblenden fast sofort, sonst wirkt der Schein verzögert */
+  :is(.case-card, .artifact, .lab-card, .station-card, .contact-panel):hover::after {
+    transition-duration: 0.08s;
   }
 }
 

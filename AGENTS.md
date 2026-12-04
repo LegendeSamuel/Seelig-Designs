@@ -9,7 +9,7 @@ Vor jeder Arbeit an Layout, Farben, Schrift oder Komponenten `design-system/READ
 - Zweite Stimme ist System-Monospace für Labels, Metadaten und Logbuch. Kein zusätzlicher Webfont.
 - Texte auf Deutsch, Du-Form, ohne Emoji. Details im Abschnitt „Content fundamentals“ des Design-System-README.
 - Motion: native CSS Scroll-Driven Animations und View Transitions, immer mit `prefers-reduced-motion`. Keine Animation ohne erzählerische Aufgabe.
-- Lichtpunkt (Amber-Schein folgt dem Zeiger, wie in der Kommandozentrale): `src/scripts/glow.ts` + Abschnitt „Lichtpunkt“ in `global.css`. Gilt für `.case-card`, `.artifact`, `.lab-card`, `.station-card`, `.contact-panel`; neue Kartentypen an beiden Stellen ergänzen.
+- Lichtpunkt (Amber-Schein folgt dem Zeiger, wie in der Kommandozentrale): `src/scripts/glow.ts` + Abschnitt „Lichtpunkt“ in `global.css`. Seitenweit, über Fotos gedämpft, über Footer und Dialogen aus (`LIGHT_ZONES`; im Markup per `data-licht="weich"` oder `data-licht="aus"` steuerbar). Karten (`.case-card`, `.artifact`, `.lab-card`, `.station-card`, `.contact-panel`) bekommen zusätzlich einen eigenen Schein; neue Kartentypen in `glow.ts` und `global.css` ergänzen. Nur bei Maus/Stift, nie auf Touch.
 
 ## Inhalt und Ehrlichkeit
 - **Neues Projekt aufnehmen: zuerst [`docs/NEUES-PROJEKT.md`](docs/NEUES-PROJEKT.md) lesen** (Fallakte oder Lab, Frontmatter, Zahlenstellen, Prüfung).

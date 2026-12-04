@@ -2,16 +2,17 @@
 title: "Aethel Life OS: ein privates Produkt in der Testphase"
 short: "Ein persönliches Produktivitäts- und Rollenspiel-System als Flutter-App – live auf Web, Cloud Run und Handy, aber noch nicht öffentlich."
 role: "Produktdesign, Anforderungen, Performance-Tests, Release"
-period: "2026"
+period: "Nov. – Dez. 2026"
 year: 2026
-metric: "127"
-metricLabel: "HD-2D-Sprites, live"
+metric: "9"
+metricLabel: "Tage von der Idee bis v1.12"
 badge: "ki"
 status: "geschlossene Testphase"
 stack:
   - Flutter
   - Firebase
   - Cloud Run
+  - Vertex AI
   - Firestore
   - FCM
 order: 4
@@ -26,15 +27,16 @@ Ein persönliches Produktivitäts- und Gewohnheitssystem, das sich wie ein Rolle
 
 ## Meine Rolle
 
-Ich habe das Produkt gestaltet und verantwortet: Anforderungen, Produktdesign, Performance-Tests und Release. Die App läuft mit Flutter, Firebase und Cloud Run; die letzte Version ist auf Web, Cloud Run und einem Galaxy S24 Ultra installiert. Der Code ist KI-gestützt entstanden; Produkt und Tests liegen bei mir.
+Ich habe das Produkt gestaltet und verantwortet: Anforderungen, Produktdesign, Performance-Tests und Release. Am Anfang standen ein UX-Audit und eine Recherche zur Motivation; daraus wurde ein Plan in fünf Wellen. Entscheidungen halte ich als datierte Architektur-Notizen fest. Der Code ist KI-gestützt entstanden; Produkt und Tests liegen bei mir.
 
 ## Die Entscheidung
 
-Privat starten, nicht öffentlich. Kein App-Store-Release, kein öffentlicher Link, kein Marketing, solange die Kernschleife nicht stabil ist. Die erste Version bleibt eine geschlossene Testphase.
+Privat starten, nicht öffentlich. Kein App-Store-Release, kein öffentlicher Link, solange die Kernschleife nicht stabil ist. Die KI-Funktionen laufen über Cloud Run und Vertex AI in der EU, damit kein API-Schlüssel in der App steckt.
 
 ## Ergebnis
 
-- v1.12.1 live auf Web, Cloud Run und Handy
-- 127 HD-2D-Sprites auf einem 6-Kristall-Hexagon
-- Gilden, Schwarzes Brett, FCM-Push
-- Performance-Audit: Kompass 39× schneller, 165 Sprites verlustfrei rekomprimiert
+- v1.12.1 live auf Web, Cloud Run und Galaxy S24 Ultra, 26 Builds in 9 Tagen
+- 127 HD-2D-Sprites, ein 6-Kristall-Hexagon mit 54 Sternen, Gilden und Push
+- 102 von 102 Tests grün, ein Performance-Budget-Test verhindert Rückschritte
+- Performance-Audit: Kompass 39× schneller, 165 Grafiken verlustfrei verkleinert
+- Barrierefreiheit: WCAG-AA-Kontrast, große Touch-Ziele, Screenreader-Labels, weniger Animation auf Wunsch

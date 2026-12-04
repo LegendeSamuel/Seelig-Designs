@@ -4,8 +4,8 @@ short: "Vier Agenten, mehrere Geräte, ein gemeinsames Gedächtnis - damit kein 
 role: "Konzept, Architektur, Einrichtung, Betrieb"
 period: "2026"
 year: 2026
-metric: "3"
-metricLabel: "Schichten, ein Gedächtnis"
+metric: "4"
+metricLabel: "Agenten, ein Gedächtnis"
 badge: "verantwortet"
 status: "live · privat"
 stack:
@@ -18,7 +18,7 @@ stack:
 order: 1
 featured: true
 cover: "console"
-limit: "Kein öffentliches Produkt: Die Zentrale und das Gedächtnis laufen nur im Heimnetz und über WireGuard. Der Code ist mit KI-Unterstützung entstanden; Architektur, Einrichtung und Betrieb sind meine Arbeit."
+limit: "Kein öffentliches Produkt: Zentrale und Gedächtnis laufen nur im Heimnetz und über WireGuard. agentmemory ist ein Open-Source-Werkzeug, das ich eingerichtet habe und betreibe. Der eigene Code ist mit KI-Unterstützung entstanden; Architektur, Einrichtung und Betrieb sind meine Arbeit."
 ---
 
 ## Ausgangslage
@@ -27,16 +27,18 @@ limit: "Kein öffentliches Produkt: Die Zentrale und das Gedächtnis laufen nur 
 
 ## Meine Rolle
 
-Ich habe das Agent-Hub konzipiert und eingerichtet: **agentmemory** als gemeinsames Gedächtnis mit vier Ebenen (working, episodic, semantic, procedural), **agent-kit** als geteilte Bibliothek für Regeln, Skills und Dokumentation, die **Kommandozentrale** als Dashboard für Projektstand, Chats, Kontingente und Bibliothek. Dazu Caddy für TLS, WireGuard für den Zugriff, Docker für die Dienste und eine GitHub App für Repository-Zugriff, ohne dass auf dem Agent-PC ein Token liegt.
+Ich habe das Agent-Hub konzipiert und eingerichtet. Es arbeitet auf vier Ebenen: ein kurzes Whiteboard je Projekt (`ACTIVE_STATE.md`), das gemeinsame Gedächtnis **agentmemory** (das „Brain“), die geteilte Bibliothek **agent-kit** für Regeln, Skills und Dokumentation und die Doku im jeweiligen Projekt. Die **Kommandozentrale** zeigt alles in einem Dashboard: Projektstand, Chats, Kontingente und die Doku aller Repos.
+
+Dazu Caddy für TLS, WireGuard für den Zugriff, Docker für die Dienste, ein gemeinsamer Login für beide Oberflächen und eine GitHub App für den Repository-Zugriff, ohne dass auf dem Agent-PC ein Token liegt.
 
 ## Die Entscheidung
 
-Ein Zustand statt vieler. Nicht jede App bekommt ihr eigenes Gedächtnis, sondern es gibt ein gemeinsames. Zugriff nur im Heimnetz und über WireGuard; keine Cloud-Memory. Dokumentation ist ein Produkt, kein Nebenprodukt.
+Ein Zustand statt vieler, und Agenten nur mit Freigabe. Die Agenten laufen auf einem eigenen PC unter einem Konto ohne Admin-Rechte und dürfen nicht selbst pushen. Eine Sitzung endet als Pull Request, den ich freigebe. Gespeichert wird im Heimnetz, nicht bei einem Cloud-Memory-Dienst. Dokumentation ist ein Produkt, kein Nebenprodukt.
 
 ## Ergebnis
 
 - 18 Projekte in einem gemeinsamen Stand
 - 4 Agenten (Claude, OpenCode, Copilot, Antigravity) greifen auf dasselbe Gedächtnis zu
-- 4 Gedächtnis-Ebenen: working, episodic, semantic, procedural
-- Ein Dashboard für Projektstand, Chats, Kontingente und Bibliothek
+- Umzug auf den Heimserver ohne Verlust: 353 Erinnerungen, 221 Sitzungen, über 43.000 Beobachtungen
+- Ablauf von Chat über Pull Request bis Merge Ende-zu-Ende geprüft
 - Agenten setzen dort an, wo die letzte Sitzung aufgehört hat
