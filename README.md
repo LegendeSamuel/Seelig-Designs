@@ -7,7 +7,7 @@ Persönliche Visitenkarte von Samuel Seelig: Projektmanagement, KI-Automatisieru
 
 ## Stack
 
-- **Astro 7** als statischer Site-Generator, kein Framework im Browser.
+- **Astro 7** als statischer Site-Generator, kein Framework im Browser. Gepinnt auf `7.4.1`, weil neuere 7.4.x-Patches Node `>=22.23.4` verlangen (hier läuft `22.23.2`). Die Audit-Warnung betrifft dynamische Tag-Namen und den Node-Adapter; beides wird hier nicht verwendet. Nach einem Node-Update auf `>=22.23.4` Astro auf `>=7.4.7` anheben.
 - **Content Collections**: ein Projekt = eine Markdown-Datei.
 - **CSS** aus dem bestehenden Design-System (`design-system/tokens.css`), Sofia Pro über Adobe Fonts.
 - **Bilder**: Fotografie aus `public/img/gallery`, Hero und Portrait über `astro:assets`.
