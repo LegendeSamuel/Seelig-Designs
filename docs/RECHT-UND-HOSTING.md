@@ -105,23 +105,31 @@ personenbezogene Daten verarbeiten:
 
 ---
 
-## 8. Hosting & Domain (Stand: 15.11.2026)
+## 8. Hosting & Domain (Stand: 04.12.2026)
 
 Die Seite läuft auf **GitHub Pages** unter der eigenen Domain
 **`https://seelig-designs.eu/`** (kostenlos, mit HTTPS). Domain und Postfach
-liegen bei **IONOS** (E-Mail-Paket Base 1).
+liegen bei **IONOS** (Paket „Mail Basic 1“). Die **DNS-Zone liegt seit
+25.11.2026 bei Cloudflare** (Nameserver `etienne`/`liv.ns.cloudflare.com`);
+DNS-Änderungen also im Cloudflare-Dashboard, nicht bei IONOS. Verlauf und
+Begründungen: [PROJEKTVERLAUF.md](PROJEKTVERLAUF.md).
 
 **Aufbau**
-- DNS bei IONOS: vier `A`- und vier `AAAA`-Records auf GitHub Pages, `www` als
-  `CNAME` auf `legendesamuel.github.io`. Hauptadresse ist die Domain ohne `www`.
+- DNS bei Cloudflare: vier `A`- und vier `AAAA`-Records auf GitHub Pages
+  (`185.199.108–111.153`, `2606:50c0:8000–8003::153`), `www` als `CNAME` auf
+  `legendesamuel.github.io`. Hauptadresse ist die Domain ohne `www`.
 - Im Repo liegt eine `CNAME`-Datei mit dem Inhalt `seelig-designs.eu`. Sie darf
   nicht gelöscht werden, sonst entfällt die Custom Domain.
 - Die alte Adresse `legendesamuel.github.io/Seelig-Designs/` leitet automatisch
   per 301 auf die neue Domain weiter.
 - Die Domain ist in GitHub (Settings → Pages) per TXT-Record verifiziert,
   „Enforce HTTPS" ist aktiv.
-- Mail: MX, SPF (`include:_spf-eu.ionos.com`), DKIM (`s1`/`s2`) und DMARC
-  (`CNAME` auf IONOS) sind von IONOS gesetzt.
+- Mail: MX (`mx00`/`mx01.ionos.de`), SPF (`include:_spf-eu.ionos.com`) und
+  DMARC (`CNAME` auf `dmarc.ionos.de`) sind in der Cloudflare-Zone vorhanden.
+  **DKIM (`s1-ionos`/`s2-ionos._domainkey`) fehlt seit dem Umzug** (geprüft
+  04.12.2026) und muss in Cloudflare nachgetragen werden.
+- Weitere Subdomains derselben Zone (`pdf.`, `*.home.`) gehören zu anderen
+  Projekten, siehe `agent-kit/docs/infrastruktur/DOMAIN_SEELIG_DESIGNS_EU.md`.
 
 **Sicherheit**
 - 2FA am IONOS-Konto und im Webmail; die Reset-Mail des Kontos ist eine
