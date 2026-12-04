@@ -2814,9 +2814,9 @@ button {
   top: 0;
   left: 0;
   z-index: 2000;
-  width: 52rem;
-  height: 52rem;
-  margin: -26rem 0 0 -26rem;
+  width: 34rem;
+  height: 34rem;
+  margin: -17rem 0 0 -17rem;
   border-radius: 50%;
   background: radial-gradient(
     closest-side,

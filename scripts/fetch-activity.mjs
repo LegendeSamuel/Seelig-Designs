@@ -5,6 +5,9 @@ const file = path.resolve("src/data/activity.json");
 const user = "LegendeSamuel";
 const endpoint = `https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`;
 
+// Öffentliche Repos, die nicht im Logbuch erscheinen sollen (Name klein geschrieben).
+const hidden = new Set(["mayflower-bu-aachen"]);
+
 const fallback = {
   updatedAt: null,
   repos: [],
@@ -37,6 +40,7 @@ try {
       (repo) =>
         !repo.fork &&
         !repo.archived &&
+        !hidden.has(repo.name.toLowerCase()) &&
         repo.name.toLowerCase() !== user.toLowerCase(),
     )
     .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
