@@ -51,7 +51,7 @@ try {
     }));
 
   const payload = {
-    updatedAt: new Date().toISOString(),
+    updatedAt: mapped[0]?.pushedAt ?? null,
     repos: mapped,
   };
 
