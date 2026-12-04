@@ -1,11 +1,11 @@
 ---
 title: "Seelig PDF: 33 Werkzeuge, kein Upload"
-short: "Eine PDF-Suite, die komplett lokal arbeitet — im Browser und als Desktop-App."
+short: "Eine PDF-Suite, die komplett lokal arbeitet – im Browser und als Desktop-App."
 role: "Produkt, Anforderungen, Tests, Release"
 period: "2025 – 2026"
 year: 2026
 metric: "33"
-metricLabel: "Werkzeuge, 0 Dateien auf einem Server"
+metricLabel: "Werkzeuge, 0 Uploads"
 badge: "ki"
 status: "live"
 stack:
@@ -17,14 +17,14 @@ stack:
 order: 3
 featured: true
 cover: "pdf"
-limit: "Der Code ist KI-gestützt entstanden. Meine Arbeit war die Spezifikation, die Prüfung, die Tests und das Release."
+limit: "Der Code ist KI-gestützt entstanden. Meine Arbeit waren Anforderungen, Prüfung, Tests und das Release."
 link: "https://pdf.seelig-designs.eu"
 linkLabel: "pdf.seelig-designs.eu"
 ---
 
 ## Ausgangslage
 
-Bestehende PDF-Werkzeuge laden Dateien auf einen Server oder verlangen ein Abo. Für sensible Dokumente ist beides schwer zu erklären. Ich wollte eine Alternative, die ohne Konto, ohne Upload und ohne Tracking funktioniert.
+Bestehende PDF-Werkzeuge laden Dateien auf einen Server oder verlangen ein Abo. Für sensible Dokumente ist beides schwer zu erklären. Ich wollte eine Alternative, die ohne Konto, Upload oder Tracking funktioniert.
 
 ## Meine Rolle
 

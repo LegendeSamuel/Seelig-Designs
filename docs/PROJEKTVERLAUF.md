@@ -45,7 +45,8 @@ Aktueller Aufbau von Hosting und Domain: [RECHT-UND-HOSTING.md](RECHT-UND-HOSTIN
 
 ### Redesign als persönliche Visitenkarte (04.12.2026)
 - **Kontext:** Die Seite war ein reines Fotografie-Portfolio. Samuel arbeitet inzwischen als Werkstudent für digitale Projekte und KI-Automatisierung, macht Projektmanagement und lernt über boot.dev programmieren. Für Bewerbungen braucht er eine Seite, die diese drei Teile zusammen zeigt.
-- **Entscheidung:** Die Domain bleibt, das Studio wird zur Rolle. Die Seite erzählt „Sehen · Führen · Betreiben“, zeigt vier Fallakten und markiert jedes Projekt als **verantwortet**, **KI-gestützt** oder **Nachbau**. Der Satz „Ich bin kein Entwickler. Ich tue nicht so.“ steht sichtbar auf der Startseite.
+- **Entscheidung:** Die Domain bleibt, das Studio wird zur Rolle. Die Seite erzählt „Sehen · Führen · Betreiben“, zeigt fünf Fallakten und markiert jedes Projekt als **verantwortet**, **KI-gestützt** oder **Nachbau**. Der Satz „Ich bin kein Entwickler. Ich tue nicht so.“ steht sichtbar auf der Startseite.
+- **Fokus (04.12.2026):** Fünf Hauptprojekte: Memory/Brain/Zentrale, Heimserver/Minecraft, Seelig PDF, Aethel Life OS und WetterWallpaper. Mediengewerk bleibt als Station im Werdegang; Wiesbaden.chat und das Prüfwerkzeug sind keine Hauptfälle mehr.
 - **Technik:** Astro mit Content Collections (ein Fall = eine Markdown-Datei), Galerie- und GitHub-Aktivität zur Build-Zeit, Cloudflare Workers als Ziel. Die alten Seiten liegen in `legacy/`; `main` bleibt bis zum Launch unverändert.
 - **Folgen:** Neue Inhalte kosten Minuten statt Abende. Die Datenschutzerklärung nennt bereits Cloudflare; beim Launch muss der tatsächliche Host dazu passen. Die `CNAME`-Datei wird auf Cloudflare nicht mehr gebraucht und liegt im Branch unter `legacy/CNAME`.
 

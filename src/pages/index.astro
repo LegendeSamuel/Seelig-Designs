@@ -4,56 +4,37 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHead from "../components/SectionHead.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { badgeLabels, site } from "../data/site";
+import LabCard from "../components/LabCard.astro";
+import { site } from "../data/site";
 import { lab } from "../data/lab";
 import profil from "../assets/profil.jpg";
 
 const projekte = (await getCollection("projekte")).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const featured = projekte.filter((entry) => entry.data.featured).slice(0, 4);
-const labPreview = lab.slice(0, 3);
+const featured = projekte.filter((entry) => entry.data.featured).slice(0, 5);
+const labPreview = lab
+  .filter((item) => item.visibility !== "study")
+  .slice(0, 3);
 
 const photoStrip = [
+  {
+    src: "/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527112.webp",
+    alt: "Goldene Sonnenstrahlen durch Wolken über dem weiten Meer",
+    caption: "Landschaft · Horizont",
+    position: "50% 45%",
+  },
+  {
+    src: "/img/featured/SS---5-Stars-15.webp",
+    alt: "Stilisiertes Portrait mit violettem Neonlicht",
+    caption: "Stylized · Portrait",
+    position: "50% 8%",
+  },
   {
     src: "/img/featured/IMG_2419.jpg",
     alt: "Hochzeitsfotografie von Samuel Seelig",
     caption: "Hochzeit · Reportage",
-  },
-  {
-    src: "/img/featured/pexels-samuel-seelig-5998373-28406260.jpg",
-    alt: "Sonnenuntergang über dem Meer",
-    caption: "Landschaft · Licht",
-  },
-  {
-    src: "/img/featured/SS---5-Stars-15.webp",
-    alt: "Stilisiertes Portrait mit violettem Licht",
-    caption: "Stylized · Portrait",
-  },
-  {
-    src: "/img/featured/IMG_1508.webp",
-    alt: "Berglandschaft mit Nadelbäumen",
-    caption: "Landschaft · Natur",
-  },
-  {
-    src: "/img/featured/IMG_9296.jpg",
-    alt: "Street-Fotografie in Japan",
-    caption: "Street · Japan",
-  },
-  {
-    src: "/img/featured/pexels-samuel-seelig-5998373-28358769.jpg",
-    alt: "Architekturfotografie",
-    caption: "Architektur · Form",
-  },
-  {
-    src: "/img/featured/IMG_1401.webp",
-    alt: "Portraitfotografie",
-    caption: "Portrait · Nähe",
-  },
-  {
-    src: "/img/featured/pexels-samuel-seelig-5998373-28898050.jpg",
-    alt: "Landschaftsaufnahme",
-    caption: "Landschaft · Weite",
+    position: "50% 25%",
   },
 ];
 ---
@@ -61,20 +42,30 @@ const photoStrip = [
 <BaseLayout
   title={site.title}
   description={site.description}
-  image="/img/featured/pexels-samuel-seelig-5998373-28406260.jpg"
+  image="/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527112.webp"
 >
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img
+        src="/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527112.webp"
+        alt=""
+        width="1620"
+        height="1080"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="shell hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Samuel Seelig — Digitale Projekte · KI-Automatisierung · Betrieb</p>
+        <p class="eyebrow">Samuel Seelig · Digitale Projekte · KI-Automatisierung · Betrieb</p>
         <h1 class="hero-title" id="hero-title">
           <span>Vom Bild</span>{" "}
           <span>zum System.</span>
         </h1>
         <p class="hero-lead">
           Fotografie, Projektmanagement und KI-Automatisierung. Ich sorge dafür,
-          dass digitale Projekte entstehen, laufen und übergeben werden — den
+          dass digitale Projekte entstehen und verlässlich übergeben werden. Den
           Code schreiben andere, Menschen oder Agenten.
         </p>
         <p class="hero-target">
@@ -149,6 +140,16 @@ const photoStrip = [
   </section>
 
   <section class="section statement">
+    <div class="statement-backdrop" aria-hidden="true">
+      <img
+        src="/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-31112784.webp"
+        alt=""
+        width="1620"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
     <div class="shell statement-grid">
       <div>
         <p class="eyebrow">Haltung</p>
@@ -161,7 +162,7 @@ const photoStrip = [
         <p>
           Ich lese Code, beurteile Architektur, schreibe Anforderungen, teste
           Ergebnisse und betreibe Systeme. Programmieren lerne ich über
-          boot.dev — nicht, um Entwickler zu werden, sondern um zu verstehen,
+          boot.dev: nicht, um Entwickler zu werden, sondern um zu verstehen,
           worüber ich entscheide.
         </p>
         <p>
@@ -181,15 +182,38 @@ const photoStrip = [
   <section class="section" id="arbeiten">
     <div class="shell">
       <SectionHead
-        label="01 — Arbeiten"
-        title="Vier Fälle."
-        lead="Kein Screenshot-Portfolio, sondern Entscheidungen, Rollen und Ergebnisse. Jeder Fall sagt, was ich verantwortet habe — und was nicht."
+        label="01 · Arbeiten"
+        title="Fünf Projekte."
+        lead="Kein Screenshot-Portfolio, sondern Entscheidungen, Rollen und Ergebnisse. Jeder Fall sagt, was ich verantwortet habe und was nicht."
       />
 
       <div class="case-grid">
         {featured.map((entry, index) => (
           <ProjectCard entry={entry} index={index + 1} />
         ))}
+
+        <a class="case-card case-card--more" href="/arbeiten/">
+          <div class="case-cover cover--more">
+            <span class="case-cover__index">06</span>
+            <span class="case-cover__line"></span>
+            <span class="case-cover__metric">→</span>
+            <span class="case-cover__label">Alle Fallakten</span>
+          </div>
+          <div class="case-body">
+            <div class="case-topline">
+              <span class="case-kicker">Die ganze Werkstatt</span>
+            </div>
+            <h3 class="case-title">Alle Projekte ansehen</h3>
+            <p class="case-short">
+              Agent-Hub, Server, PDF, Aethel, WetterWallpaper und die Systeme
+              drumherum.
+            </p>
+            <div class="case-foot">
+              <span>Zu den Arbeiten</span>
+              <span class="case-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -197,145 +221,118 @@ const photoStrip = [
   <section class="section" id="arbeitsweise">
     <div class="shell">
       <SectionHead
-        label="02 — Arbeitsweise"
+        label="02 · Arbeitsweise"
         title="So arbeite ich."
-        lead="Vier Artefakte statt vier Adjektive. Sie zeigen, wie ich Projekte kläre, schneide, priorisiere und prüfe."
+        lead="Vier Artefakte statt vier Adjektive. Sie zeigen, wie ich Gedächtnis, Projekte, Server und Releases beherrschbar halte."
       />
 
       <div class="artifact-grid">
         <article class="artifact reveal">
           <div class="artifact-head">
-            <span class="artifact-label">01 / Klären</span>
-            <span class="mono">Zustand</span>
+            <span class="artifact-label">01 / Gedächtnis</span>
+            <span class="mono">agentmemory</span>
+          </div>
+          <div class="artifact-visual">
+            <pre class="code-snippet"><span class="c"># agentmemory</span>
+<span class="k">tier</span>      semantic
+<span class="k">scope</span>     global
+<span class="k">agents</span>    4
+<span class="k">projects</span>  18</pre>
+          </div>
+          <div class="artifact-copy">
+            <h3>Ein Gedächtnis, das überall mitkommt</h3>
+            <p>
+              agentmemory hält Entscheidungen, Fallen und Übergaben. Vier
+              Agenten und mehrere Geräte greifen auf denselben Stand zu.
+            </p>
+          </div>
+        </article>
+
+        <article class="artifact reveal">
+          <div class="artifact-head">
+            <span class="artifact-label">02 / Zustand</span>
+            <span class="mono">ACTIVE_STATE.md</span>
           </div>
           <div class="artifact-visual">
             <pre class="code-snippet"><span class="c"># ACTIVE_STATE.md</span>
-<span class="k">goal</span>      Website-Redesign
-<span class="k">next</span>      Fallakten schreiben
-<span class="k">dead_end</span>  Animation ohne Geschichte
-<span class="k">status</span>    in Arbeit</pre>
+<span class="k">goal</span>      Projektstand im Blick
+<span class="k">next</span>      offene Schritte prüfen
+<span class="k">dead_end</span>  Kontext neu erklären
+<span class="k">handoff</span>   Agent setzt dort an</pre>
           </div>
           <div class="artifact-copy">
-            <h3>Ein Zustand, kein Kontextverlust</h3>
+            <h3>Ein Zustand für alle Projekte</h3>
             <p>
-              Ziel, nächster Schritt und Sackgassen stehen an einem Ort. Jeder
-              Mensch und jeder Agent kann übernehmen, ohne dass ich neu
-              erklären muss.
+              Die Kommandozentrale zeigt Projektstand, Chats und Kontingente.
+              Jeder Agent setzt dort an, wo der letzte aufgehört hat.
             </p>
           </div>
         </article>
 
         <article class="artifact reveal">
           <div class="artifact-head">
-            <span class="artifact-label">02 / Schneiden</span>
-            <span class="mono">GO / NO-GO</span>
-          </div>
-          <div class="artifact-visual">
-            <div class="checklist">
-              <div class="check-row">
-                <span class="mark">✓</span>
-                <span>Frist und Form geprüft</span>
-                <span class="state">go</span>
-              </div>
-              <div class="check-row">
-                <span class="mark">✓</span>
-                <span>Unterlagen vollständig</span>
-                <span class="state">go</span>
-              </div>
-              <div class="check-row">
-                <span class="mark">✓</span>
-                <span>Eignung belegt</span>
-                <span class="state">go</span>
-              </div>
-              <div class="check-row">
-                <span class="mark">×</span>
-                <span>Kapazität nicht gedeckt</span>
-                <span class="state">no-go</span>
-              </div>
-            </div>
-          </div>
-          <div class="artifact-copy">
-            <h3>GO/NO-GO vor dem Angebot</h3>
-            <p>
-              Fünf Vergaben geprüft, drei vollständige Angebotspakete. Die
-              Entscheidung fällt vor der Arbeit, nicht danach.
-            </p>
-          </div>
-        </article>
-
-        <article class="artifact reveal">
-          <div class="artifact-head">
-            <span class="artifact-label">03 / Priorisieren</span>
-            <span class="mono">Roadmap</span>
-          </div>
-          <div class="artifact-visual">
-            <div class="roadmap">
-              <div class="roadmap-row">
-                <span>01</span>
-                <div class="roadmap-bar"><span></span></div>
-                <span class="roadmap-label">Phase 1</span>
-              </div>
-              <div class="roadmap-row">
-                <span>02</span>
-                <div class="roadmap-bar"><span></span></div>
-                <span class="roadmap-label">Phase 2</span>
-              </div>
-              <div class="roadmap-row">
-                <span>03</span>
-                <div class="roadmap-bar"><span></span></div>
-                <span class="roadmap-label">Phase 3</span>
-              </div>
-              <div class="roadmap-row">
-                <span>04</span>
-                <div class="roadmap-bar"><span></span></div>
-                <span class="roadmap-label">Phase 4</span>
-              </div>
-              <div class="roadmap-row">
-                <span>05</span>
-                <div class="roadmap-bar"><span></span></div>
-                <span class="roadmap-label">Phase 5</span>
-              </div>
-            </div>
-          </div>
-          <div class="artifact-copy">
-            <h3>Roadmap statt Feature-Wunsch</h3>
-            <p>
-              97 von 100 Fragen ohne Antwort. Die Roadmap beginnt bei den
-              Fragen, nicht beim Modell.
-            </p>
-          </div>
-        </article>
-
-        <article class="artifact reveal">
-          <div class="artifact-head">
-            <span class="artifact-label">04 / Prüfen</span>
-            <span class="mono">Test Report</span>
+            <span class="artifact-label">03 / Betrieb</span>
+            <span class="mono">Heimserver</span>
           </div>
           <div class="artifact-visual">
             <div class="test-report">
               <div class="test-line">
-                <span>Wörter geprüft</span>
-                <strong>550.000</strong>
+                <span>Offene Ports</span>
+                <strong>1</strong>
               </div>
               <div class="test-line">
-                <span>Regressionstests</span>
-                <strong>80+</strong>
+                <span>Dienste</span>
+                <strong>5</strong>
               </div>
               <div class="test-line">
-                <span>Fehlalarme</span>
-                <strong>reduziert</strong>
+                <span>Minecraft</span>
+                <strong>nach 30 Min Schlaf</strong>
               </div>
               <div class="test-line">
-                <span>Status</span>
-                <strong>bestanden</strong>
+                <span>Zugriff</span>
+                <strong>nur VPN</strong>
               </div>
             </div>
           </div>
           <div class="artifact-copy">
-            <h3>Tests statt Vertrauen</h3>
+            <h3>Ein Server, der schläft</h3>
             <p>
-              Über 80 Regressionstests auf 550.000 Wörtern. Ein Ergebnis ist
-              erst gut, wenn es geprüft ist.
+              LUKS, WireGuard, Caddy, Docker. Minecraft läuft auf dem PC und
+              wird per Wake-on-LAN geweckt.
+            </p>
+          </div>
+        </article>
+
+        <article class="artifact reveal">
+          <div class="artifact-head">
+            <span class="artifact-label">04 / Release</span>
+            <span class="mono">Seelig PDF</span>
+          </div>
+          <div class="artifact-visual">
+            <div class="test-report">
+              <div class="test-line">
+                <span>Werkzeuge</span>
+                <strong>33</strong>
+              </div>
+              <div class="test-line">
+                <span>Plattformen</span>
+                <strong>3</strong>
+              </div>
+              <div class="test-line">
+                <span>Uploads</span>
+                <strong>0</strong>
+              </div>
+              <div class="test-line">
+                <span>Updates</span>
+                <strong>signiert</strong>
+              </div>
+            </div>
+          </div>
+          <div class="artifact-copy">
+            <h3>Ein Produkt, das fertig ist</h3>
+            <p>
+              Seelig PDF ist released: 33 Werkzeuge, drei Plattformen, keine
+              Datei auf einem Server.
             </p>
           </div>
         </article>
@@ -343,30 +340,56 @@ const photoStrip = [
     </div>
   </section>
 
+  <section class="landscape-interlude" aria-hidden="true">
+    <img
+      src="/img/gallery/Landschaft-Natur/pexels-samuel-seelig-5998373-29527098.webp"
+      alt=""
+      width="1620"
+      height="1080"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="landscape-interlude__caption shell">
+      <span class="mono">Weite &amp; Licht · Seelig Designs</span>
+    </div>
+  </section>
+
   <section class="section" id="sehen">
     <div class="shell">
       <SectionHead
-        label="03 — Sehen"
+        label="03 · Sehen"
         title="Sehen."
-        lead="Fotografie ist mein Handwerk. Sie schärft den Blick für das, was ein Produkt trägt — und für das, was nur dekoriert."
+        lead="Fotografie ist mein Handwerk: Portraits, Hochzeiten, Landschaft, Street. Eine Auswahl, die sich ziehen lässt."
       />
+    </div>
 
-      <div class="photo-strip" tabindex="0" aria-label="Fotografien von Samuel Seelig">
+    <div class="photo-strip-wrap">
+      <div
+        class="photo-strip"
+        tabindex="0"
+        role="group"
+        aria-label="Ausgewählte Fotografien"
+      >
         {photoStrip.map((photo) => (
-          <figure>
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width="800"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-            />
+          <figure class="photo-card">
+            <div class="photo-card__media">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width="800"
+                height="1000"
+                style={`object-position: ${photo.position}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <figcaption>{photo.caption}</figcaption>
           </figure>
         ))}
       </div>
+    </div>
 
+    <div class="shell">
       <div class="strip-foot">
         <span class="mono">Seelig Designs · Fotografie</span>
         <a class="btn btn--ghost btn--small" href="/fotografie/">Zur Fotografie</a>
@@ -377,22 +400,13 @@ const photoStrip = [
   <section class="section" id="lab">
     <div class="shell">
       <SectionHead
-        label="04 — Lab"
-        title="Lernen und betreiben."
-        lead="Was gerade läuft: Lernprojekte, eigene Werkzeuge und der Server im Keller. Mit ehrlichem Label — verantwortet, KI-gestützt oder Nachbau."
+        label="04 · Lab"
+        title="Was drumherum läuft."
+        lead="Geteilte Regeln, private Werkzeuge, Lernstudien. Die fünf Hauptprojekte stehen oben."
       />
 
       <div class="lab-grid">
-        {labPreview.map((item) => (
-          <a class="lab-card" href={item.href ?? "/lab/"}>
-            <span class={`badge badge--${item.badge}`}>{badgeLabels[item.badge]}</span>
-            <h3>{item.title}</h3>
-            <p>{item.short}</p>
-            <div class="lab-facts">
-              {item.facts.map((fact) => <span>{fact}</span>)}
-            </div>
-          </a>
-        ))}
+        {labPreview.map((item) => <LabCard item={item} />)}
       </div>
 
       <div class="strip-foot">
@@ -405,7 +419,7 @@ const photoStrip = [
   <section class="section section--tight">
     <div class="shell section-head">
       <div>
-        <p class="eyebrow">05 — Kontakt</p>
+        <p class="eyebrow">05 · Kontakt</p>
         <h2>Der nächste Schritt.</h2>
       </div>
       <div>

@@ -124,7 +124,7 @@ npx wrangler deploy
 ## Vor dem Launch
 
 - [ ] Cloudflare-Worker anlegen, Domain verbinden, Preview prüfen.
-- [ ] Rollen und KI-Anteil in den vier Fallakten gegen die Realität prüfen.
+- [ ] Rollen und KI-Anteil in den fünf Fallakten gegen die Realität prüfen.
 - [ ] Datenschutzerklärung mit dem tatsächlichen Host abgleichen.
 - [ ] `public/cv` durch den finalen Lebenslauf ersetzen.
 - [ ] Lighthouse auf Mobil prüfen (LCP, CLS, Kontrast).

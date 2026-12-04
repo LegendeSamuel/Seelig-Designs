@@ -16,7 +16,7 @@ const projekte = defineCollection({
     stack: z.array(z.string()),
     order: z.number(),
     featured: z.boolean().default(false),
-    cover: z.enum(["workflow", "chart", "pdf", "console"]),
+    cover: z.enum(["workflow", "chart", "pdf", "console", "server", "crystal", "weather"]),
     limit: z.string(),
     link: z.string().url().optional(),
     linkLabel: z.string().optional(),

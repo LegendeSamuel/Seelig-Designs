@@ -1,6 +1,6 @@
 ---
 interface Props {
-  variant: "workflow" | "chart" | "pdf" | "console";
+  variant: "workflow" | "chart" | "pdf" | "console" | "server" | "crystal" | "weather";
   index: string;
   metric: string;
   metricLabel: string;
@@ -10,7 +10,9 @@ interface Props {
 const { variant, index, metric, metricLabel, slug } = Astro.props;
 
 const bars = [30, 42, 55, 38, 62, 48, 70, 58, 66, 74, 82, 97];
-const nodes = Array.from({ length: 15 });
+const nodes = Array.from({ length: 18 });
+const rack = Array.from({ length: 5 });
+const hexes = Array.from({ length: 6 });
 ---
 
 <div
@@ -59,6 +61,35 @@ const nodes = Array.from({ length: 15 });
           <span></span>
         ))}
       </div>
+    )
+  }
+
+  {
+    variant === "server" && (
+      <div class="rack">
+        {rack.map(() => (
+          <span></span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    variant === "crystal" && (
+      <div class="hexes">
+        {hexes.map(() => (
+          <span></span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    variant === "weather" && (
+      <>
+        <div class="sun"></div>
+        <div class="horizon"></div>
+      </>
     )
   }
 

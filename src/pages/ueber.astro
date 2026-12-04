@@ -8,7 +8,7 @@ const timeline = [
   {
     year: "2019 – heute",
     title: "Seelig Designs · Heppenheim",
-    text: "Fotografie, Printdesign und Websites für bisher fünf Kunden. Das Fotografie-Label, mit dem alles angefangen hat.",
+    text: "Fotografie, Printdesign und Websites. Das Fotografie-Label, mit dem alles angefangen hat.",
   },
   {
     year: "2020 – 2022",
@@ -47,15 +47,20 @@ const timeline = [
   },
   {
     year: "2026",
-    title: "Kommandozentrale · eigenes Arbeitssystem",
-    text: "15 Projekte, mehrere Geräte, wechselnde Agenten. Ein gemeinsamer Stand statt manuellem Context Engineering.",
+    title: "Memory, Brain, Zentrale · eigenes Arbeitssystem",
+    text: "Mehrere Geräte, vier Agenten, alle Projekte in einem gemeinsamen Stand. Ein Dashboard statt manuellem Context Engineering.",
+  },
+  {
+    year: "2026",
+    title: "Aethel Life OS · privates Produkt",
+    text: "Flutter-App mit Firebase und Cloud Run, live auf Web und Handy. 127 HD-2D-Sprites, Gilden und Performance-Audit; noch in geschlossener Testphase.",
   },
 ];
 
 const skills = [
   {
     area: "KI und Automatisierung",
-    detail: "LLM-Pipelines, Prompt Engineering, KI-Agenten (Claude Code, Antigravity), RAG",
+    detail: "LLM-Pipelines, Prompt Engineering, KI-Agenten (Claude Code, OpenCode, Copilot, Antigravity), MCP und agentmemory, RAG",
     level: "sehr gut",
   },
   {
@@ -87,7 +92,7 @@ const skills = [
 ---
 
 <BaseLayout
-  title="Über — Samuel Seelig"
+  title="Über – Samuel Seelig"
   description="Samuel Seelig: Fotograf, Projektmanager für digitale Projekte und KI-Automatisierung. Werdegang, Arbeitsweise und was ich suche."
   image="/img/profil.jpg"
 >
@@ -110,7 +115,7 @@ const skills = [
         <p class="lead" style="margin-top: 1.5rem;">
           Ich habe als Fotograf gelernt, genau hinzusehen. In Projekten
           habe ich gelernt, Dinge zu Ende zu bringen. Jetzt lerne ich, sie
-          selbst zu bauen — nicht, um Entwickler zu werden, sondern um zu
+          selbst zu bauen – nicht, um Entwickler zu werden, sondern um zu
           verstehen, worüber ich entscheide.
         </p>
         <div class="hero-actions">
@@ -127,7 +132,7 @@ const skills = [
         <p>
           <strong>Ich bin kein Entwickler. Ich tue nicht so.</strong> Ich lese
           Code, beurteile Architektur, schreibe Anforderungen, teste Ergebnisse
-          und betreibe Systeme. Programmieren lerne ich über boot.dev — nicht,
+          und betreibe Systeme. Programmieren lerne ich über boot.dev – nicht,
           um Entwickler zu werden, sondern um zu verstehen, worüber ich
           entscheide.
         </p>
@@ -173,7 +178,7 @@ const skills = [
         </p>
       </div>
 
-      <dl>
+      <dl class="skill-list">
         {skills.map((skill) => (
           <div class="skill-row">
             <dt>{skill.area}</dt>
@@ -186,7 +191,7 @@ const skills = [
       <div class="contact-grid" style="margin-top: 3rem;">
         <div>
           <h2 class="eyebrow" style="margin-bottom: 0.8rem;">Sprachen</h2>
-          <dl>
+          <dl class="skill-list skill-list--compact">
             <div class="skill-row">
               <dt>Deutsch</dt>
               <dd>Muttersprache</dd>

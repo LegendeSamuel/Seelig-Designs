@@ -1,32 +1,66 @@
 ---
-import { badgeLabels, type Badge } from "../data/site";
+import { badgeLabels } from "../data/site";
+import type { LabItem } from "../data/lab";
 
 interface Props {
-  item: {
-    title: string;
-    short: string;
-    role: string;
-    badge: Badge;
-    facts: string[];
-    href?: string;
-  };
+  item: LabItem;
 }
 
 const { item } = Astro.props;
-const Tag = item.href ? "a" : "div";
-const linkProps = item.href
-  ? { href: item.href, target: "_blank", rel: "noopener" }
-  : {};
+const primaryHref = item.href ?? item.caseHref;
+const isExternal = Boolean(item.href);
+const primaryLabel = item.href
+  ? (item.hrefLabel ?? "GitHub-Repo ansehen")
+  : item.caseHref
+    ? "Fallakte öffnen"
+    : null;
 ---
 
-<Tag class="lab-card" {...linkProps}>
-  <span class={`badge badge--${item.badge}`}>{badgeLabels[item.badge]}</span>
-  <h3>{item.title}</h3>
+<article class={`lab-card${primaryHref ? " lab-card--linked" : " lab-card--private"}`} id={item.id}>
+  <header class="lab-card__head">
+    <span class={`badge badge--${item.badge}`}>{badgeLabels[item.badge]}</span>
+    <span class={`lab-visibility lab-visibility--${item.visibility}`}>
+      {item.visibility === "public" ? "Public" : item.visibility === "study" ? "Studie" : "Privat"}
+    </span>
+  </header>
+
+  <h3>
+    {primaryHref ? (
+      <a
+        class="card-link"
+        href={primaryHref}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener" : undefined}
+      >
+        {item.title}
+      </a>
+    ) : (
+      item.title
+    )}
+  </h3>
+
   <p>{item.short}</p>
-  <p class="mono" style="font-size: 0.58rem; letter-spacing: 0.06em;">
-    {item.role}
-  </p>
+
+  <p class="mono lab-role">{item.role}</p>
+
   <div class="lab-facts">
     {item.facts.map((fact) => <span>{fact}</span>)}
   </div>
-</Tag>
+
+  <footer class="lab-card__foot">
+    {primaryLabel ? (
+      <span class="lab-card__action">
+        <span>{primaryLabel}</span>
+        <span class="case-arrow" aria-hidden="true">→</span>
+      </span>
+    ) : (
+      <span class="lab-card__note">{item.visibilityNote}</span>
+    )}
+
+    {item.href && item.caseHref && (
+      <a class="lab-card__secondary" href={item.caseHref}>
+        Fallakte →
+      </a>
+    )}
+  </footer>
+</article>

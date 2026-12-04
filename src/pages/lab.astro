@@ -4,8 +4,8 @@ import LabCard from "../components/LabCard.astro";
 import { lab } from "../data/lab";
 import activity from "../data/activity.json";
 
-const projects = lab.filter((item) => item.badge !== "nachbau");
-const rebuilds = lab.filter((item) => item.badge === "nachbau");
+const supporting = lab.filter((item) => item.visibility !== "study");
+const rebuilds = lab.filter((item) => item.visibility === "study");
 
 const dateFormat = new Intl.DateTimeFormat("de-DE", {
   month: "short",
@@ -15,34 +15,34 @@ const dateFormat = new Intl.DateTimeFormat("de-DE", {
 const log = [
   {
     date: "Dezember 2026",
-    title: "Website-Redesign",
-    text: "Neue Informationsarchitektur, Fallakten, Fotografie-Umzug und ein Content-Modell, das neue Projekte in einer Datei aufnimmt.",
+    title: "Agent-Hub erweitert: alle Projekte in einem Stand",
+    text: "Memory, Brain und Zentrale teilen einen Stand. Agenten setzen dort an, wo die letzte Sitzung aufgehört hat.",
+  },
+  {
+    date: "Dezember 2026",
+    title: "Seelig PDF v1.2.1 released",
+    text: "Windows, Linux und macOS. 33 lokale Werkzeuge, keine Datei auf einem Server, signierte Updates.",
   },
   {
     date: "November 2026",
     title: "Lebenslauf aktualisiert",
-    text: "Stand November 2026 mit Werkstudentenstelle, Erasmus, LARK AI Solutions und den ausgewählten Projekten.",
-  },
-  {
-    date: "2026",
-    title: "Kommandozentrale auf 15 Projekte erweitert",
-    text: "Ein gemeinsamer Stand für Projekte, Geräte und Agenten. Projektabschluss als Regel, nicht als Absicht.",
+    text: "Stand November 2026 mit Werkstudentenstelle, Erasmus+ in Aberdeen und Praktikum bei LARK AI Solutions.",
   },
 ];
 ---
 
 <BaseLayout
-  title="Lab — Samuel Seelig"
-  description="Was ich gerade lerne, baue und betreibe: boot.dev, Prüfwerkzeug, WetterWallpaper, Heimserver und Lernprojekte — mit ehrlichem Label."
+  title="Lab – Samuel Seelig"
+  description="Was drumherum läuft: agent-kit, Finanz-Dashboard, Share-Collector, TV-OS, diese Website und Lernstudien. Die fünf Hauptprojekte stehen unter Arbeiten."
 >
   <section class="gallery-hero">
     <div class="shell">
       <p class="eyebrow">Lab</p>
       <h1>Lernen und betreiben.</h1>
       <p class="lead" style="margin-top: 1.5rem;">
-        Was gerade läuft: Lernprojekte, eigene Werkzeuge und der Server im
-        Keller. Jede Karte ist markiert — verantwortet, KI-gestützt oder
-        Nachbau.
+        Was drumherum läuft: geteilte Regeln, private Werkzeuge, Lernstudien.
+        Die fünf Hauptprojekte - Agent-Hub, Server, PDF, Aethel und
+        WetterWallpaper - stehen unter <a href="/arbeiten/">Arbeiten</a>.
       </p>
 
       <div class="boot-line">
@@ -60,16 +60,41 @@ const log = [
       <div class="section-head">
         <div>
           <p class="eyebrow">Werkstatt</p>
-          <h2>Was läuft.</h2>
+          <h2>Was drumherum läuft.</h2>
         </div>
         <p class="lead">
           Keine Sammlung von Logos, sondern Dinge, die ich benutze, teste oder
-          betreibe. Die Rolle steht auf jeder Karte.
+          betreibe. Jede Karte nennt meinen Anteil und warum sie privat bleibt.
         </p>
       </div>
 
       <div class="lab-grid lab-grid--two">
-        {projects.map((item) => <LabCard item={item} />)}
+        {supporting.map((item) => <LabCard item={item} />)}
+      </div>
+
+      <div class="strip-foot">
+        <span class="mono">Die fünf Hauptprojekte stehen unter Arbeiten</span>
+        <a class="btn btn--ghost btn--small" href="/arbeiten/">Zu den Fallakten</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Nachbau</p>
+          <h2>Gelernt, nicht gebaut.</h2>
+        </div>
+        <p class="lead">
+          Zwei Nachbauten, um Aufbau und Grenzen fremder Produkte zu verstehen.
+          Kein eigener Code, kein eigener Anteil - und deshalb auch keine
+          Fallakte.
+        </p>
+      </div>
+
+      <div class="lab-grid lab-grid--two">
+        {rebuilds.map((item) => <LabCard item={item} />)}
       </div>
     </div>
   </section>
@@ -126,26 +151,6 @@ const log = [
             )
           }
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="shell">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Nachbau</p>
-          <h2>Gelernt, nicht gebaut.</h2>
-        </div>
-        <p class="lead">
-          Zwei Nachbauten, um Aufbau und Grenzen fremder Produkte zu verstehen.
-          Kein eigener Code, kein eigener Anteil — und deshalb auch keine
-          Fallakte.
-        </p>
-      </div>
-
-      <div class="lab-grid lab-grid--two">
-        {rebuilds.map((item) => <LabCard item={item} />)}
       </div>
     </div>
   </section>

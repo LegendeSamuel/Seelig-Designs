@@ -6,7 +6,7 @@ const total = galleryData.reduce((sum, category) => sum + category.count, 0);
 ---
 
 <BaseLayout
-  title="Fotografie — Samuel Seelig"
+  title="Fotografie – Samuel Seelig"
   description="Fotografie von Samuel Seelig: Portraits, Hochzeiten, Events, Street, Landschaft, Architektur und Stylized. Seelig Designs ist das Fotografie-Label."
   image="/img/featured/pexels-samuel-seelig-5998373-28406260.jpg"
 >
@@ -16,14 +16,14 @@ const total = galleryData.reduce((sum, category) => sum + category.count, 0);
       <h1>Sehen.</h1>
       <p class="lead" style="margin-top: 1.5rem;">
         Fotografie ist mein Handwerk. Sie schärft den Blick für das, was ein
-        Produkt trägt — und für das, was nur dekoriert. Seit 2019 fotografiere
+        Produkt trägt – und für das, was nur dekoriert. Seit 2019 fotografiere
         ich Portraits, Hochzeiten, Events, Street, Landschaft und Architektur.
       </p>
 
       <div class="gallery-stats">
         <div><strong>6+</strong><span>Jahre Erfahrung</span></div>
         <div><strong>100+</strong><span>Shootings</span></div>
-        <div><strong>5</strong><span>Kunden</span></div>
+        <div><strong>{galleryData.length}</strong><span>Genres</span></div>
         <div><strong>{total}</strong><span>Bilder in der Auswahl</span></div>
       </div>
     </div>
@@ -89,7 +89,7 @@ const total = galleryData.reduce((sum, category) => sum + category.count, 0);
       <div>
         <p class="lead">
           Portrait, Hochzeit, Event oder eine Geschichte, die noch kein Wort
-          hat. Schreib mir, was du vorhast — ich melde mich mit einem Vorschlag.
+          hat. Schreib mir, was du vorhast – ich melde mich mit einem Vorschlag.
         </p>
         <div class="hero-actions">
           <a class="btn btn--primary" href="/kontakt/?anlass=fotografie">

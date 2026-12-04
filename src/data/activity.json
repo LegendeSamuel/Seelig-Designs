@@ -1,12 +1,20 @@
 {
-  "updatedAt": "2026-12-04T09:53:13Z",
+  "updatedAt": "2026-12-04T15:25:13Z",
   "repos": [
     {
       "name": "Seelig-Designs",
       "description": "My own website",
       "url": "https://github.com/LegendeSamuel/Seelig-Designs",
       "language": "HTML",
-      "pushedAt": "2026-12-04T09:53:13Z",
+      "pushedAt": "2026-12-04T15:25:13Z",
+      "stars": 0
+    },
+    {
+      "name": "WetterWallpaper",
+      "description": null,
+      "url": "https://github.com/LegendeSamuel/WetterWallpaper",
+      "language": "Java",
+      "pushedAt": "2026-12-04T14:55:15Z",
       "stars": 0
     },
     {
@@ -23,14 +31,6 @@
       "url": "https://github.com/LegendeSamuel/Seelig-PDF",
       "language": "JavaScript",
       "pushedAt": "2026-12-04T00:10:45Z",
-      "stars": 0
-    },
-    {
-      "name": "WetterWallpaper",
-      "description": null,
-      "url": "https://github.com/LegendeSamuel/WetterWallpaper",
-      "language": "Java",
-      "pushedAt": "2026-12-03T14:35:42Z",
       "stars": 0
     },
     {
